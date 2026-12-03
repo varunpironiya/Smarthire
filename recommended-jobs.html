@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Recommended Jobs — SmartHire Candidate Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="seeker-jobs.css" />
+  <link rel="stylesheet" href="recommended-jobs.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- REUSABLE AUTHENTICATED SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Candidate navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-rec)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-rec" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Candidate Workspace</span>
+
+        <nav class="dash-nav">
+          <a href="seeker-dashboard.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </a>
+
+          <a href="seeker-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Find Jobs</span>
+            </span>
+          </a>
+
+          <a href="recommended-jobs.html" class="dash-nav-item active" aria-current="page">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Recommended Jobs</span>
+            </span>
+            <span class="dash-nav-badge dash-nav-badge-muted" id="nav-rec-count">0</span>
+          </a>
+
+          <a href="my-applications.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>My Applications</span>
+            </span>
+          </a>
+
+          <a href="my-resume.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>My Resume</span>
+            </span>
+          </a>
+
+          <a href="seeker-profile.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>My Profile</span>
+            </span>
+          </a>
+
+          <a href="notifications-settings.html#notifications" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>Notifications</span>
+            </span>
+          </a>
+
+          <a href="notifications-settings.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">AD</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Candidate</span>
+            <span class="dash-user-email" id="sidebar-user-email">candidate@domain.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-content-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb">AI Recommended Jobs</span>
+        </div>
+
+        <div class="dash-topbar-actions">
+          <a href="seeker-jobs.html" class="btn btn-outline btn-sm">Browse All Jobs →</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container">
+        <!-- Personalized Heading -->
+        <div class="rec-hero-header">
+          <div>
+            <h1 id="rec-heading">AI Recommended Jobs for You</h1>
+            <p class="rec-hero-subtitle" id="rec-subtitle">
+              Ranked roles personalized from your skills, experience track, and preferred work preferences.
+            </p>
+          </div>
+          <div class="rec-hero-actions">
+            <button type="button" class="discovery-saved-pill" id="rec-saved-only-btn" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+              </svg>
+              <span>Saved Only</span>
+              <span class="discovery-saved-count" id="rec-saved-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Transparent AI Recommendation Explanation -->
+        <section class="rec-explain-card" id="rec-explain-card" aria-labelledby="rec-explain-title">
+          <div class="rec-explain-top">
+            <div>
+              <span class="rec-explain-eyebrow">SmartHire AI Matching • Transparent Factors</span>
+              <h2 id="rec-explain-title">How Your Recommendations Are Calculated</h2>
+              <p class="rec-explain-desc" id="rec-explain-summary">
+                SmartHire compares your verified profile skills, resume keywords, experience level, location, work mode, and expected INR salary range against active employer requirements.
+              </p>
+            </div>
+            <span class="rec-estimate-disclaimer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              All match scores are advisory estimates
+            </span>
+          </div>
+
+          <div class="rec-factor-legend">
+            <span class="rec-factor-pill"><span class="rec-factor-weight">50%</span> Skill &amp; Resume Overlap</span>
+            <span class="rec-factor-pill"><span class="rec-factor-weight">20%</span> Experience Band</span>
+            <span class="rec-factor-pill"><span class="rec-factor-weight">15%</span> Location &amp; Work Mode</span>
+            <span class="rec-factor-pill"><span class="rec-factor-weight">15%</span> INR Salary Alignment</span>
+
+            <div class="rec-explain-links">
+              <a href="seeker-profile.html">Update Profile</a>
+              <a href="my-resume.html">Manage Resume</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-Column Layout: Filters Sidebar + Ranked Recommendations -->
+        <div class="discovery-grid">
+          <!-- Left Filter Sidebar / Mobile Drawer -->
+          <aside class="discovery-filters" id="rf-sidebar" aria-label="Filter recommended jobs">
+            <div class="df-header">
+              <div class="df-title-wrap">
+                <h2>Filters</h2>
+                <span class="df-count-badge" id="rf-count-badge" hidden>0</span>
+              </div>
+              <div class="df-actions">
+                <button type="button" class="df-clear-btn" id="rf-clear-btn">Clear all</button>
+                <button type="button" class="df-close-btn" id="rf-close-btn" aria-label="Close filters">×</button>
+              </div>
+            </div>
+
+            <div class="df-groups">
+              <!-- Location -->
+              <fieldset class="df-group">
+                <legend>Location</legend>
+                <div class="df-options">
+                  <label class="df-check"><input type="checkbox" name="loc" value="Bengaluru" /><span>Bengaluru</span></label>
+                  <label class="df-check"><input type="checkbox" name="loc" value="Mumbai" /><span>Mumbai</span></label>
+                  <label class="df-check"><input type="checkbox" name="loc" value="Hyderabad" /><span>Hyderabad</span></label>
+                  <label class="df-check"><input type="checkbox" name="loc" value="Gurugram" /><span>Gurugram</span></label>
+                  <label class="df-check"><input type="checkbox" name="loc" value="Pune" /><span>Pune</span></label>
+                  <label class="df-check"><input type="checkbox" name="loc" value="Chennai" /><span>Chennai</span></label>
+                </div>
+              </fieldset>
+
+              <!-- Experience -->
+              <fieldset class="df-group">
+                <legend>Experience</legend>
+                <div class="df-options">
+                  <label class="df-check"><input type="checkbox" name="exp" value="0-2 yrs" /><span>0–2 years</span></label>
+                  <label class="df-check"><input type="checkbox" name="exp" value="2-5 yrs" /><span>2–5 years</span></label>
+                  <label class="df-check"><input type="checkbox" name="exp" value="5-8 yrs" /><span>5–8 years</span></label>
+                  <label class="df-check"><input type="checkbox" name="exp" value="8+ yrs" /><span>8+ years</span></label>
+                </div>
+              </fieldset>
+
+              <!-- Salary -->
+              <fieldset class="df-group">
+                <legend>Minimum Salary (INR)</legend>
+                <div class="df-options">
+                  <label class="df-radio"><input type="radio" name="sal" value="0" checked /><span>Any Salary</span></label>
+                  <label class="df-radio"><input type="radio" name="sal" value="15" /><span>₹15L+ / yr</span></label>
+                  <label class="df-radio"><input type="radio" name="sal" value="25" /><span>₹25L+ / yr</span></label>
+                  <label class="df-radio"><input type="radio" name="sal" value="35" /><span>₹35L+ / yr</span></label>
+                  <label class="df-radio"><input type="radio" name="sal" value="45" /><span>₹45L+ / yr</span></label>
+                </div>
+              </fieldset>
+
+              <!-- Work Mode -->
+              <fieldset class="df-group">
+                <legend>Work Mode</legend>
+                <div class="df-options">
+                  <label class="df-check"><input type="checkbox" name="wm" value="Remote" /><span>Remote</span></label>
+                  <label class="df-check"><input type="checkbox" name="wm" value="Hybrid" /><span>Hybrid</span></label>
+                  <label class="df-check"><input type="checkbox" name="wm" value="On-site" /><span>On-site</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="df-mobile-footer">
+              <button type="button" class="btn btn-primary btn-full" id="rf-apply-mobile-btn">Apply Filters</button>
+            </div>
+          </aside>
+
+          <div class="df-backdrop" id="rf-backdrop" hidden></div>
+
+          <!-- Results Area -->
+          <section class="discovery-results" aria-label="Recommended job results">
+            <div class="discovery-toolbar">
+              <h2 class="discovery-results-count" id="rec-results-count">0 recommended roles</h2>
+              <div class="discovery-toolbar-right">
+                <button type="button" class="btn btn-outline btn-sm df-mobile-trigger" id="rf-open-mobile-btn">
+                  <span>Filters</span>
+                  <span class="df-count-badge" id="rf-mobile-badge" hidden>0</span>
+                </button>
+                <div class="discovery-sort-wrap">
+                  <label for="rec-sort-select">Sort by</label>
+                  <select id="rec-sort-select" class="discovery-sort-select">
+                    <option value="match">Highest Estimated Match</option>
+                    <option value="salary">Highest Salary</option>
+                    <option value="newest">Newest Posted</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="discovery-chips-row" id="rec-chips-row" hidden></div>
+
+            <div class="discovery-cards-list" id="rec-cards-list"></div>
+
+            <!-- Useful Empty State -->
+            <div class="rec-empty-card" id="rec-empty-card" hidden>
+              <div class="rec-empty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <h3 id="rec-empty-title">No recommendations match your current filters</h3>
+              <p id="rec-empty-desc">
+                Try broadening your location, salary, or work mode filters—or update your skills and resume so SmartHire AI can surface stronger matches.
+              </p>
+              <div class="rec-empty-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="rec-empty-reset-btn">Reset Filters</button>
+                <a href="seeker-profile.html" class="btn btn-outline btn-sm">Complete Profile</a>
+                <a href="my-resume.html" class="btn btn-outline btn-sm">Upload Resume</a>
+                <a href="seeker-jobs.html" class="btn btn-outline btn-sm">Browse All Jobs</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="recommended-jobs.js"></script>
+</body>
+</html>

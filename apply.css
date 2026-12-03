@@ -1,0 +1,387 @@
+/* ==========================================================================
+   SmartHire Job Application Submission Page Styles
+   Extends styles.css, auth.css, and dashboard.css
+   ========================================================================== */
+
+.apply-shell-wrap {
+  max-width: 860px;
+}
+
+.apply-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Job Summary Banner Card */
+.apply-job-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 22px 26px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.apply-summary-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.apply-summary-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.apply-summary-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.apply-summary-meta {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Form Sections */
+.apply-form-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  box-shadow: var(--shadow-xs);
+}
+
+.apply-section-block {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.apply-section-block:last-of-type {
+  border-bottom: none;
+  margin-bottom: 16px;
+  padding-bottom: 0;
+}
+
+.apply-section-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.apply-section-sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+/* Resume Mode Selector */
+.resume-source-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.resume-source-card {
+  position: relative;
+}
+
+.resume-source-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.resume-source-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  cursor: pointer;
+  transition: all var(--transition);
+  height: 100%;
+}
+
+.resume-source-label strong {
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.resume-source-label span {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.resume-source-card input:checked + .resume-source-label {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.resume-source-card input:disabled + .resume-source-label {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.saved-resume-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Cover Letter Counter */
+.textarea-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.char-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.form-group.has-error .flow-textarea {
+  border-color: #dc2626;
+}
+
+/* Submit Bar */
+.apply-submit-bar {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Duplicate Protection & Success States */
+.apply-state-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 44px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.apply-state-card h2 {
+  font-size: 1.55rem;
+  margin-bottom: 10px;
+}
+
+.apply-state-card p {
+  max-width: 500px;
+  margin: 0 auto 22px;
+  font-size: 15px;
+  color: var(--ink-secondary);
+}
+
+.ref-id-pill {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.state-actions-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.confirm-summary-list {
+  margin: 16px 0 22px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.confirm-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.confirm-summary-row span {
+  color: var(--ink-muted);
+}
+
+.confirm-summary-row strong {
+  color: var(--ink-primary);
+  text-align: right;
+}
+
+/* Application Success Screen */
+.success-screen-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.success-svg-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.success-screen-card h1 {
+  font-size: clamp(1.55rem, 2.8vw, 2rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 10px;
+}
+
+.success-lead-copy {
+  max-width: 480px;
+  margin: 0 auto 24px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.success-meta-grid {
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin-bottom: 24px;
+}
+
+.success-meta-item span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.success-meta-item strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+
+.what-next-box {
+  text-align: left;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 26px;
+}
+
+.what-next-box h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--ink-primary);
+}
+
+.what-next-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.what-next-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.next-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@media (max-width: 720px) {
+  .apply-form-card,
+  .success-screen-card {
+    padding: 26px 18px;
+  }
+
+  .resume-source-options,
+  .success-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-summary-left {
+    flex-direction: column;
+  }
+}

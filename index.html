@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Find Work That Moves You Forward | AI-Powered Job Portal</title>
+  <meta
+    name="description"
+    content="SmartHire is India's AI-powered job discovery platform connecting top tech, product, and business talent with high-growth companies and transparent INR compensation."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip to main content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="SmartHire Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#smarthire-grad)" />
+            <path
+              d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18.5 10.5H22.5V14.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="21.5" r="1.75" fill="#A5F3FC" />
+            <circle cx="16" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.7" />
+            <circle cx="22" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.4" />
+            <defs>
+              <linearGradient id="smarthire-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="jobs.html" class="nav-link">Find Jobs</a>
+        <a href="#trusted-companies" class="nav-link">Companies</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="#how-it-works" class="nav-link">Career Resources</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="jobs.html" class="mobile-nav-link">Find Jobs</a>
+        <a href="#trusted-companies" class="mobile-nav-link">Companies</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="#how-it-works" class="mobile-nav-link">Career Resources</a>
+        <div class="mobile-auth-actions">
+          <button type="button" class="btn btn-outline btn-full" data-open-auth="login">Login</button>
+          <a href="signup.html" class="btn btn-primary btn-full">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2, 3, 4. HERO SECTION + SUPPORTING TEXT + PROMINENT SEARCH BAR -->
+    <section class="hero-section" id="top">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>AI-Powered Career Intelligence for India</span>
+          </div>
+
+          <h1 class="hero-title">Find Work That Moves You Forward.</h1>
+
+          <p class="hero-subtitle">
+            Skip endless keyword scrolling. SmartHire’s intelligent job discovery engine analyzes
+            your real skills, career trajectory, and INR compensation goals to connect you directly
+            with verified hiring teams across India’s top tech and enterprise innovators.
+          </p>
+
+          <!-- 4. PROMINENT JOB SEARCH BAR -->
+          <form class="job-search-bar" id="hero-search-form" role="search" aria-label="Search jobs">
+            <div class="search-field search-field-title">
+              <span class="field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <div class="field-input-wrap">
+                <label for="search-job-title" class="sr-only">Job Title, skills, or company</label>
+                <input
+                  type="text"
+                  id="search-job-title"
+                  name="jobTitle"
+                  placeholder="Job title, skill, or company"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="search-divider" aria-hidden="true"></div>
+
+            <div class="search-field search-field-location">
+              <span class="field-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div class="field-input-wrap">
+                <label for="search-location" class="sr-only">Location</label>
+                <input
+                  type="text"
+                  id="search-location"
+                  name="location"
+                  list="india-locations"
+                  placeholder="City or Remote"
+                  autocomplete="off"
+                />
+                <datalist id="india-locations">
+                  <option value="Bengaluru"></option>
+                  <option value="Mumbai"></option>
+                  <option value="Hyderabad"></option>
+                  <option value="Gurugram"></option>
+                  <option value="Pune"></option>
+                  <option value="Chennai"></option>
+                  <option value="Remote"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-search">
+              <span>Search Jobs</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- Popular Quick Filters -->
+          <div class="quick-searches" aria-label="Trending searches">
+            <span class="quick-label">Trending:</span>
+            <button type="button" class="quick-chip" data-quick-query="GenAI">GenAI &amp; ML</button>
+            <button type="button" class="quick-chip" data-quick-query="Frontend">Frontend Engineer</button>
+            <button type="button" class="quick-chip" data-quick-query="Product Manager">Product Manager</button>
+            <button type="button" class="quick-chip" data-quick-location="Remote">Remote India</button>
+          </div>
+
+          <!-- Hero Proof Metrics -->
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">14,200+</span>
+              <span class="metric-label">Verified Roles in India</span>
+            </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">96%</span>
+              <span class="metric-label">AI Skill-Role Accuracy</span>
+            </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Upfront INR Salary Bands</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Right-Side Product Intelligence Card -->
+        <aside class="hero-preview" aria-label="SmartHire AI Match preview">
+          <div class="preview-card">
+            <div class="preview-header">
+              <div>
+                <span class="preview-eyebrow">Live AI Match Signal</span>
+                <h2 class="preview-role">Applied Scientist – GenAI</h2>
+                <p class="preview-company">Swiggy • Bengaluru (Remote-first)</p>
+              </div>
+              <div class="match-ring" aria-label="98% Match Score">
+                <span class="match-ring-value">98%</span>
+                <span class="match-ring-label">Fit</span>
+              </div>
+            </div>
+
+            <div class="preview-salary-row">
+              <span class="salary-pill">₹45L – ₹64L / yr</span>
+              <span class="badge badge-verified">Verified Hiring Team</span>
+            </div>
+
+            <div class="preview-bars">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>LLM &amp; PyTorch Depth</span>
+                  <span class="mono">99%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width: 99%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Compensation Alignment</span>
+                  <span class="mono">95%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill-teal" style="width: 95%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Culture &amp; Growth Velocity</span>
+                  <span class="mono">94%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width: 94%"></div></div>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <span class="response-sla">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Avg. recruiter response: 18 hrs
+              </span>
+              <button type="button" class="preview-action-link" data-open-job="swiggy-genai">View Role →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 9. TRUSTED COMPANIES SECTION (Positioned cleanly right under hero / social proof strip) -->
+    <section class="trusted-section" id="trusted-companies" aria-label="Trusted companies">
+      <div class="container">
+        <p class="trusted-label">Trusted by 1,800+ fast-scaling Indian startups and global engineering centers</p>
+        <div class="logo-strip">
+          <div class="company-wordmark" title="Razorpay">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14.5 3L6 21h4.2l8.3-18h-4z" fill="#3395FF" />
+              <path d="M10.5 13L7 21h3.5l2.8-6.2L10.5 13z" fill="#072654" />
+            </svg>
+            <span>Razorpay</span>
+          </div>
+          <div class="company-wordmark" title="Swiggy">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2C7.8 2 5 5 5 9c0 5.5 7 13 7 13s7-7.5 7-13c0-4-2.8-7-7-7z" fill="#FC8019" />
+              <circle cx="12" cy="9" r="2.6" fill="#FFFFFF" />
+            </svg>
+            <span>Swiggy</span>
+          </div>
+          <div class="company-wordmark" title="CRED">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 4h14v9c0 4.2-3 7.5-7 8.8C8 20.5 5 17.2 5 13V4z" stroke="#0F172A" stroke-width="2.2" />
+              <path d="M9 10.5L12 13l4-4" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>CRED</span>
+          </div>
+          <div class="company-wordmark" title="Zerodha">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16L8 18h12" stroke="#387ED1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Zerodha</span>
+          </div>
+          <div class="company-wordmark" title="Flipkart">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="4" fill="#2874F0" />
+              <path d="M9 16V8h6M9 12h4.5" stroke="#FFE500" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span>Flipkart</span>
+          </div>
+          <div class="company-wordmark" title="Freshworks">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9V3h-9z" fill="#10B981" />
+              <circle cx="12" cy="12" r="3.2" fill="#FFFFFF" />
+            </svg>
+            <span>Freshworks</span>
+          </div>
+          <div class="company-wordmark" title="PhonePe">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="#5F259F" />
+              <path d="M10 17V7.5h3.2a2.8 2.8 0 0 1 0 5.6H10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>PhonePe</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POPULAR JOB CATEGORIES WITH ICONS -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Explore By Domain</span>
+            <h2 class="section-title">Popular Job Categories</h2>
+            <p class="section-desc">
+              Curated opportunities across high-demand disciplines with benchmarked INR salary ranges.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-category-btn">View All Roles</button>
+        </div>
+
+        <div class="categories-grid" id="categories-grid">
+          <button type="button" class="category-card" data-category="Engineering">
+            <div class="category-icon icon-indigo" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>Software Engineering</h3>
+              <p>3,420 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="AI & Data">
+            <div class="category-icon icon-sky" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>AI, ML &amp; Data Science</h3>
+              <p>1,540 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Product">
+            <div class="category-icon icon-emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>Product Management</h3>
+              <p>890 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Design">
+            <div class="category-icon icon-violet" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                <path d="M2 2l7.586 7.586" />
+                <circle cx="11" cy="11" r="2" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>Design &amp; UX Systems</h3>
+              <p>640 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="FinTech">
+            <div class="category-icon icon-amber" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>FinTech &amp; Quantitative</h3>
+              <p>920 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Cloud & DevOps">
+            <div class="category-icon icon-cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>Cloud, SRE &amp; Security</h3>
+              <p>1,050 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Growth">
+            <div class="category-icon icon-rose" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>Growth &amp; Revenue</h3>
+              <p>760 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Operations">
+            <div class="category-icon icon-slate" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
+            <div class="category-info">
+              <h3>Strategy &amp; Operations</h3>
+              <p>540 open roles</p>
+            </div>
+            <span class="category-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FEATURED JOB LISTINGS -->
+    <section class="section jobs-section" id="featured-jobs">
+      <div class="container">
+        <div class="section-header jobs-header">
+          <div>
+            <span class="section-eyebrow">Handpicked Opportunities</span>
+            <h2 class="section-title">Featured Job Listings</h2>
+            <p class="section-desc" id="jobs-result-summary">
+              Showing high-match roles across India with verified INR compensation bands.
+            </p>
+          </div>
+
+          <div class="job-filter-tabs" role="tablist" aria-label="Filter jobs by work mode">
+            <button type="button" class="filter-tab active" data-work-mode="all" role="tab" aria-selected="true">All Modes</button>
+            <button type="button" class="filter-tab" data-work-mode="Hybrid" role="tab" aria-selected="false">Hybrid</button>
+            <button type="button" class="filter-tab" data-work-mode="Remote" role="tab" aria-selected="false">Remote</button>
+            <button type="button" class="filter-tab" data-work-mode="On-site" role="tab" aria-selected="false">On-site</button>
+          </div>
+        </div>
+
+        <!-- Active Filter Pill Bar (shown when search/category filters are active) -->
+        <div class="active-filters-bar" id="active-filters-bar" hidden>
+          <span class="active-filter-text" id="active-filter-text"></span>
+          <button type="button" class="clear-filters-btn" id="clear-all-filters">Clear filters</button>
+        </div>
+
+        <div class="jobs-grid" id="jobs-grid">
+          <!-- Populated dynamically from script.js for filtering & interactive modals -->
+        </div>
+
+        <div class="jobs-empty-state" id="jobs-empty-state" hidden>
+          <p>No featured roles matched your exact filter combination.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Reset Search Filters</button>
+        </div>
+
+        <div style="margin-top: 32px; text-align: center;">
+          <a href="jobs.html" class="btn btn-outline btn-lg">Explore All Open Jobs →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOW SMARTHIRE WORKS (THREE STEPS) -->
+    <section class="section steps-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Simple, Transparent Process</span>
+          <h2 class="section-title">How SmartHire Works</h2>
+          <p class="section-desc">
+            From profile setup to direct hiring-manager conversations in three streamlined steps.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+            </div>
+            <h3>Build Your Skill Signal Profile</h3>
+            <p>
+              Import your resume, GitHub, or LinkedIn in 30 seconds. SmartHire extracts verified
+              engineering, product, and leadership impact—plus your target INR CTC range.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a9 9 0 1 0 9 9" />
+                  <path d="M12 7v5l3 3" />
+                  <path d="M18 3v4h4" />
+                </svg>
+              </div>
+            </div>
+            <h3>Receive Curated AI Matches</h3>
+            <p>
+              Our matching engine evaluates 40+ compatibility signals—tech stack, domain stage,
+              work flexibility, and growth trajectory—surfacing only high-fit roles.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+            </div>
+            <h3>Interview Directly &amp; Move Fast</h3>
+            <p>
+              Apply with one click or accept direct interview invites from hiring managers.
+              Verified teams commit to a 48-hour response SLA with zero ghosting.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AI-POWERED JOB MATCHING PROMOTIONAL SECTION -->
+    <section class="section ai-promo-section" id="ai-matching">
+      <div class="container">
+        <div class="ai-promo-card">
+          <div class="ai-promo-content">
+            <span class="ai-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              SmartHire Match Engine v4.2
+            </span>
+            <h2>Stop Applying Into Black Holes. Let AI Negotiate Your Fit.</h2>
+            <p class="ai-promo-lead">
+              Traditional job boards reward keyword stuffing. SmartHire reads between the lines of
+              your career history to match you with roles where you’ll genuinely thrive—before they
+              even hit public boards.
+            </p>
+
+            <ul class="ai-feature-list">
+              <li>
+                <span class="check-circle" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Explainable Fit Scores:</strong> See exactly why a role matches your architecture, scale, and leadership experience.
+                </div>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Real-Time INR Compensation Insights:</strong> Benchmark base, ESOPs, and variable pay against current Bengaluru, Mumbai &amp; NCR cohorts.
+                </div>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Privacy-First Stealth Mode:</strong> Stay invisible to your current employer while receiving curated founder &amp; VP outreach.
+                </div>
+              </li>
+            </ul>
+
+            <div class="ai-promo-actions">
+              <button type="button" class="btn btn-light-primary" id="open-ai-matcher-btn">
+                Try AI Match Preview
+              </button>
+              <button type="button" class="btn btn-dark-ghost" data-open-auth="signup">
+                Create Free Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive AI Diagnostic Showcase -->
+          <div class="ai-showcase-panel" aria-label="Interactive AI role match comparison">
+            <div class="ai-panel-header">
+              <span class="panel-title">Candidate Signal Diagnostic</span>
+              <span class="panel-status">● Live Calibration</span>
+            </div>
+
+            <div class="ai-role-switcher" role="group" aria-label="Select sample candidate profile">
+              <button type="button" class="persona-btn active" data-persona="fullstack">Staff Frontend</button>
+              <button type="button" class="persona-btn" data-persona="pm">Product Lead</button>
+              <button type="button" class="persona-btn" data-persona="ml">GenAI Scientist</button>
+            </div>
+
+            <div class="ai-diagnostic-body" id="ai-diagnostic-body">
+              <!-- Populated and animated via script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TESTIMONIALS -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Proven Outcomes</span>
+          <h2 class="section-title">Loved by Talent &amp; Hiring Leaders Across India</h2>
+          <p class="section-desc">
+            Real stories from engineers, product builders, and VPs who found their next chapter on SmartHire.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">
+              “Within 48 hours of uploading my profile, SmartHire matched me with three Staff
+              Frontend roles that actually aligned with my design-systems work. Every listing had
+              real INR bands upfront—I joined Razorpay in 16 days.”
+            </p>
+            <footer class="testimonial-author">
+              <div class="author-avatar avatar-indigo" aria-hidden="true">AD</div>
+              <div>
+                <cite class="author-name">Ananya Deshmukh</cite>
+                <span class="author-role">Staff Frontend Engineer, Razorpay • Bengaluru</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">
+              “As a hiring manager, sorting through 600 generic applications used to drain my week.
+              SmartHire’s skill-signal shortlist gave us 8 standout Product Managers, and we closed
+              two critical Mumbai hires in under three weeks.”
+            </p>
+            <footer class="testimonial-author">
+              <div class="author-avatar avatar-emerald" aria-hidden="true">RK</div>
+              <div>
+                <cite class="author-name">Rohan Kulkarni</cite>
+                <span class="author-role">VP of Product, Zepto • Mumbai</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote">
+              “The explainable AI match breakdown helped me pivot from traditional analytics into an
+              Applied GenAI role. Knowing the exact skill gaps to highlight before my Swiggy loop
+              made all the difference.”
+            </p>
+            <footer class="testimonial-author">
+              <div class="author-avatar avatar-sky" aria-hidden="true">MN</div>
+              <div>
+                <cite class="author-name">Meera Nair</cite>
+                <span class="author-role">Applied Scientist, Swiggy • Remote (Kochi)</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CTA SECTION ENCOURAGING REGISTRATION -->
+    <section class="section cta-section" id="get-started">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-content">
+            <span class="section-eyebrow">Your Next Leap Awaits</span>
+            <h2>Ready to Find Work That Moves You Forward?</h2>
+            <p>
+              Join 420,000+ professionals discovering transparent, high-conviction roles at India’s
+              most ambitious companies. Free forever for candidates.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-auth="signup">
+              Create Free Account
+            </button>
+            <a href="jobs.html" class="btn btn-outline btn-lg">
+              Browse Open Roles
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. COMPLETE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo footer-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-footer)" />
+                <path
+                  d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M18.5 10.5H22.5V14.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <defs>
+                  <linearGradient id="smarthire-grad-footer" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <p class="footer-tagline">
+            Intelligent career discovery and verified hiring infrastructure built for India’s modern
+            technology and enterprise workforce.
+          </p>
+          <p class="footer-address">Indiranagar 100ft Road, Bengaluru 560038, India</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="#linkedin" class="social-icon" aria-label="SmartHire on LinkedIn" data-toast="Opening SmartHire LinkedIn profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#x" class="social-icon" aria-label="SmartHire on X" data-toast="Opening SmartHire on X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="#github" class="social-icon" aria-label="SmartHire Engineering on GitHub" data-toast="Opening SmartHire Engineering GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+            <a href="#youtube" class="social-icon" aria-label="SmartHire on YouTube" data-toast="Opening SmartHire YouTube channel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Candidates</h4>
+          <ul>
+            <li><a href="#featured-jobs">Find Jobs</a></li>
+            <li><a href="#ai-matching">AI Match Engine</a></li>
+            <li><a href="#categories">Explore Categories</a></li>
+            <li><a href="#featured-jobs" data-quick-filter-remote>Remote India Roles</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Employers</h4>
+          <ul>
+            <li><a href="#get-started" data-open-auth="signup">Post a Verified Role</a></li>
+            <li><a href="#ai-matching">AI Talent Shortlisting</a></li>
+            <li><a href="#trusted-companies">Enterprise Hiring</a></li>
+            <li><a href="#testimonials">Customer Stories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Career Resources</h4>
+          <ul>
+            <li><a href="#ai-matching">INR Compensation Guide</a></li>
+            <li><a href="#how-it-works">Skill Signal Playbook</a></li>
+            <li><a href="#how-it-works">System Design Prep</a></li>
+            <li><a href="#testimonials">Hiring Benchmarks 2026</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About SmartHire</a></li>
+            <li><a href="#privacy" data-toast="Privacy Policy: Candidate data is encrypted & stealth-protected.">Privacy &amp; Stealth</a></li>
+            <li><a href="#terms" data-toast="Terms of Service loaded.">Terms of Service</a></li>
+            <li><a href="#contact" data-toast="Support: hello@smarthire.in">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SmartHire Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>All AI matching systems operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE MODAL: AUTH (LOGIN / SIGN UP) -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">SmartHire Account</span>
+        <h3 id="auth-modal-title">Welcome Back</h3>
+        <p id="auth-modal-subtitle">Sign in to view your personalized AI role matches.</p>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+      <form id="auth-form" class="modal-form">
+        <div class="form-group" id="auth-name-group" hidden>
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Work or Personal Email</label>
+          <input type="email" id="auth-email" placeholder="aarav@domain.in" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required minlength="6" />
+        </div>
+        <div class="form-group" id="auth-role-group" hidden>
+          <label for="auth-target-role">Primary Role Focus</label>
+          <input type="text" id="auth-target-role" placeholder="e.g. Senior Backend Engineer, Product Manager" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Sign In to SmartHire</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODAL: JOB DETAIL & QUICK APPLY -->
+  <div class="modal-backdrop" id="job-modal" role="dialog" aria-modal="true" aria-labelledby="job-modal-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close job details">×</button>
+      <div id="job-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

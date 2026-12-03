@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Management — SmartHire Employer Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="recruiter-dashboard.css" />
+  <link rel="stylesheet" href="recruiter-interviews.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- EMPLOYER WORKSPACE SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Recruiter navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-im)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-im" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0EA5E9" />
+                    <stop offset="1" stop-color="#4F46E5" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Employer Workspace</span>
+
+        <nav class="dash-nav">
+          <a href="recruiter-dashboard.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </a>
+
+          <a href="recruiter-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Manage Jobs</span>
+            </span>
+          </a>
+
+          <a href="post-job.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Post a Job</span>
+            </span>
+          </a>
+
+          <a href="recruiter-applicants.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Applicants</span>
+            </span>
+          </a>
+
+          <a href="recruiter-pipeline.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Hiring Pipeline</span>
+            </span>
+          </a>
+
+          <a href="recruiter-interviews.html" class="dash-nav-item active" aria-current="page">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Interviews</span>
+            </span>
+            <span class="dash-nav-badge" id="nav-upcoming-badge">0</span>
+          </a>
+
+          <a href="recruiter-dashboard.html#analytics" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Analytics</span>
+            </span>
+          </a>
+
+          <a href="company-profile-setup.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+              <span>Company Profile</span>
+            </span>
+          </a>
+
+          <a href="recruiter-dashboard.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">RK</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Recruiter</span>
+            <span class="dash-user-email" id="sidebar-user-email">recruiter@company.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-content-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb">Interview Management</span>
+        </div>
+
+        <div class="dash-topbar-actions">
+          <span class="im-ist-badge">IST (UTC+05:30)</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container">
+        <div class="im-header-row">
+          <div>
+            <h1>Interview Management</h1>
+            <p>Coordinate Online &amp; In-person rounds, track schedules in IST, and record structured interviewer feedback.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="open-schedule-btn">
+            + Schedule Interview
+          </button>
+        </div>
+
+        <div class="im-workspace-grid">
+          <!-- LEFT COLUMN: TABS, FILTERS & INTERVIEW CARDS -->
+          <div>
+            <div class="im-tabs-bar">
+              <div class="im-status-tabs" role="tablist" aria-label="Interview status tabs">
+                <button type="button" class="im-tab-btn active" data-im-tab="Upcoming">
+                  <span>Upcoming</span>
+                  <span class="im-tab-count" id="tab-count-Upcoming">0</span>
+                </button>
+                <button type="button" class="im-tab-btn" data-im-tab="Completed">
+                  <span>Completed</span>
+                  <span class="im-tab-count" id="tab-count-Completed">0</span>
+                </button>
+                <button type="button" class="im-tab-btn" data-im-tab="Cancelled">
+                  <span>Cancelled</span>
+                  <span class="im-tab-count" id="tab-count-Cancelled">0</span>
+                </button>
+                <button type="button" class="im-tab-btn" data-im-tab="All">
+                  <span>All</span>
+                  <span class="im-tab-count" id="tab-count-All">0</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="im-filter-row">
+              <input type="search" id="im-search-input" placeholder="Search candidate, job position, or interviewer..." autocomplete="off" />
+              <select id="im-type-filter" aria-label="Filter by interview type">
+                <option value="all">All Types</option>
+                <option value="Online">Online</option>
+                <option value="In-person">In-person</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="im-clear-date-btn" hidden>Clear Date Filter</button>
+            </div>
+
+            <div class="im-cards-stack" id="im-cards-list"></div>
+          </div>
+
+          <!-- RIGHT COLUMN: INTERVIEW CALENDAR & NOTIFICATION PREFERENCES -->
+          <aside class="im-side-col">
+            <!-- Interactive Monthly Calendar (December 2026) -->
+            <section class="im-side-card" aria-label="Interview calendar">
+              <div class="im-cal-head">
+                <h2>December 2026 (IST)</h2>
+                <span style="font-size:12px;color:var(--ink-muted);" id="im-cal-selected-label">All dates</span>
+              </div>
+              <div class="im-cal-weekdays" aria-hidden="true">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+              <div class="im-cal-grid" id="im-calendar-grid"></div>
+            </section>
+
+            <!-- Notification Preferences -->
+            <section class="im-side-card" aria-labelledby="im-notif-heading">
+              <div class="im-cal-head" style="margin-bottom:8px;">
+                <h2 id="im-notif-heading">Notification Preferences</h2>
+              </div>
+              <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:12px;">
+                Controls alerts sent when scheduling, rescheduling, or cancelling interviews.
+              </p>
+              <div class="im-notif-list">
+                <label class="im-notif-item">
+                  <span>Email candidate invite &amp; calendar link</span>
+                  <input type="checkbox" id="pref-cand-email" />
+                </label>
+                <label class="im-notif-item">
+                  <span>Send 1-hour IST reminder alert</span>
+                  <input type="checkbox" id="pref-ist-reminder" />
+                </label>
+                <label class="im-notif-item">
+                  <span>Notify interviewer panel on changes</span>
+                  <input type="checkbox" id="pref-panel-alert" />
+                </label>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm btn-full" id="save-notif-prefs-btn" style="margin-top:12px;">
+                Save Notification Preferences
+              </button>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SCHEDULE / RESCHEDULE INTERVIEW MODAL -->
+  <div class="modal-backdrop" id="im-schedule-modal" role="dialog" aria-modal="true" aria-labelledby="im-schedule-title" hidden>
+    <div class="modal-card modal-card-lg" style="max-width: 620px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="modal-header" style="margin-bottom: 14px;">
+        <span class="section-eyebrow">IST Scheduling • UTC+05:30</span>
+        <h3 id="im-schedule-title">Schedule Interview</h3>
+      </div>
+
+      <form id="im-schedule-form" class="flow-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group" id="grp-sf-candidate">
+            <label for="sf-candidate">Candidate name</label>
+            <input type="text" id="sf-candidate" list="sf-candidates-list" placeholder="e.g. Ananya Deshmukh" required />
+            <datalist id="sf-candidates-list"></datalist>
+            <p class="field-error" id="err-sf-candidate"></p>
+          </div>
+          <div class="form-group" id="grp-sf-job">
+            <label for="sf-job">Job position</label>
+            <input type="text" id="sf-job" placeholder="e.g. Staff Frontend Engineer" required />
+            <p class="field-error" id="err-sf-job"></p>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group" id="grp-sf-date">
+            <label for="sf-date">Interview date</label>
+            <input type="date" id="sf-date" required />
+            <p class="field-error" id="err-sf-date"></p>
+          </div>
+          <div class="form-group" id="grp-sf-time">
+            <label for="sf-time">Interview time (IST)</label>
+            <input type="time" id="sf-time" required />
+            <p class="field-error" id="err-sf-time"></p>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="sf-type">Interview type</label>
+            <select id="sf-type" class="flow-select">
+              <option value="Online">Online (Video Call)</option>
+              <option value="In-person">In-person (On-site)</option>
+            </select>
+          </div>
+          <div class="form-group" id="grp-sf-round">
+            <label for="sf-round">Round / Stage</label>
+            <input type="text" id="sf-round" placeholder="e.g. Round 2 • Architecture" required />
+            <p class="field-error" id="err-sf-round"></p>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group" id="grp-sf-interviewer">
+            <label for="sf-interviewer">Interviewer name &amp; role</label>
+            <input type="text" id="sf-interviewer" placeholder="e.g. Vikram Sethi (Staff Engineer)" required />
+            <p class="field-error" id="err-sf-interviewer"></p>
+          </div>
+          <div class="form-group" id="grp-sf-venue">
+            <label for="sf-venue" id="lbl-sf-venue">Meeting link (URL)</label>
+            <input type="text" id="sf-venue" placeholder="https://meet.google.com/..." required />
+            <p class="field-error" id="err-sf-venue"></p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="sf-submit-btn">Confirm Schedule (IST)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CANCEL INTERVIEW CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="im-cancel-modal" role="dialog" aria-modal="true" aria-labelledby="im-cancel-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close confirmation">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow" style="color: #dc2626;">Cancel Interview</span>
+        <h3 id="im-cancel-title">Cancel This Scheduled Round?</h3>
+        <p id="im-cancel-desc"></p>
+      </div>
+      <div class="form-group" style="margin-top:12px;">
+        <label for="im-cancel-reason">Cancellation reason</label>
+        <input type="text" id="im-cancel-reason" placeholder="e.g. Panelist conflict — will propose new IST slots" />
+      </div>
+      <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" id="im-confirm-cancel-btn" style="background:#dc2626;border-color:#dc2626;">
+          Yes, Cancel Interview
+        </button>
+        <button type="button" class="btn btn-outline" data-close-modal>Keep Scheduled</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERVIEW FEEDBACK FORM MODAL -->
+  <div class="modal-backdrop" id="im-feedback-modal" role="dialog" aria-modal="true" aria-labelledby="im-fb-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close feedback modal">×</button>
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <span class="section-eyebrow">Structured Panel Evaluation</span>
+        <h3 id="im-fb-title">Interview Feedback</h3>
+        <p id="im-fb-sub"></p>
+      </div>
+      <form id="im-feedback-form" class="flow-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="fb-verdict">Recommendation</label>
+            <select id="fb-verdict" class="flow-select">
+              <option value="Strong Hire">Strong Hire</option>
+              <option value="Hire">Hire</option>
+              <option value="Hold / Follow-up">Hold / Follow-up</option>
+              <option value="No Hire">No Hire</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fb-score">Overall Rating</label>
+            <select id="fb-score" class="flow-select">
+              <option value="5 / 5">5 / 5 — Exceptional</option>
+              <option value="4 / 5" selected>4 / 5 — Strong</option>
+              <option value="3 / 5">3 / 5 — Meets Bar</option>
+              <option value="2 / 5">2 / 5 — Below Bar</option>
+              <option value="1 / 5">1 / 5 — Not Recommended</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="grp-fb-notes">
+          <label for="fb-notes">Evaluation notes</label>
+          <textarea id="fb-notes" rows="4" class="flow-textarea" placeholder="Summarize technical depth, system trade-offs, and communication..." required></textarea>
+          <p class="field-error" id="err-fb-notes"></p>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Feedback &amp; Mark Completed</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="recruiter-interviews.js"></script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Jobs in India — SmartHire | AI-Powered Job Portal</title>
+  <meta
+    name="description"
+    content="Search verified jobs across India by skills, experience, INR salary band, work mode, and industry on SmartHire."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="jobs.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- HEADER NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-jobs)" />
+            <path
+              d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18.5 10.5H22.5V14.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="21.5" r="1.75" fill="#A5F3FC" />
+            <circle cx="16" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.7" />
+            <circle cx="22" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.4" />
+            <defs>
+              <linearGradient id="smarthire-grad-jobs" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="jobs.html" class="nav-link active" aria-current="page">Find Jobs</a>
+        <a href="index.html#trusted-companies" class="nav-link">Companies</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#how-it-works" class="nav-link">Career Resources</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="jobs.html" class="mobile-nav-link">Find Jobs</a>
+        <a href="index.html#trusted-companies" class="mobile-nav-link">Companies</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="index.html#how-it-works" class="mobile-nav-link">Career Resources</a>
+        <div class="mobile-auth-actions">
+          <button type="button" class="btn btn-outline btn-full" data-open-auth="login">Login</button>
+          <a href="signup.html" class="btn btn-primary btn-full">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SEARCH HERO BANNER -->
+    <section class="search-banner">
+      <div class="container">
+        <div class="search-banner-top">
+          <div>
+            <span class="section-eyebrow">SmartHire Job Discovery</span>
+            <h1 class="search-page-title">Explore Verified Jobs Across India</h1>
+            <p class="search-page-subtitle">
+              Filter by skills, experience, transparent INR CTC bands, work flexibility, and industry.
+            </p>
+          </div>
+          <button type="button" class="saved-toggle-pill" id="saved-only-toggle" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+            <span>Saved Jobs</span>
+            <span class="saved-count-badge" id="saved-count-badge">1</span>
+          </button>
+        </div>
+
+        <!-- SEARCH BAR FOR JOB TITLE, SKILLS AND LOCATION -->
+        <form class="job-search-bar jobs-page-search-bar" id="jobs-search-form" role="search" aria-label="Search jobs by title, skills, and location">
+          <div class="search-field search-field-title">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <div class="field-input-wrap">
+              <label for="filter-query" class="sr-only">Job title, skills, or company</label>
+              <input
+                type="text"
+                id="filter-query"
+                placeholder="Job title or company"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="search-divider" aria-hidden="true"></div>
+
+          <div class="search-field search-field-skills">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </span>
+            <div class="field-input-wrap">
+              <label for="filter-skills" class="sr-only">Specific skills</label>
+              <input
+                type="text"
+                id="filter-skills"
+                placeholder="Skills (React, Go, SQL)"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="search-divider" aria-hidden="true"></div>
+
+          <div class="search-field search-field-location">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div class="field-input-wrap">
+              <label for="filter-location" class="sr-only">Location</label>
+              <input
+                type="text"
+                id="filter-location"
+                list="india-cities-list"
+                placeholder="City or Remote"
+                autocomplete="off"
+              />
+              <datalist id="india-cities-list">
+                <option value="Bengaluru"></option>
+                <option value="Mumbai"></option>
+                <option value="Hyderabad"></option>
+                <option value="Gurugram"></option>
+                <option value="Pune"></option>
+                <option value="Chennai"></option>
+                <option value="Noida"></option>
+                <option value="Remote"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-search">
+            <span>Search Jobs</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN DESKTOP WORKSPACE -->
+    <section class="jobs-workspace">
+      <div class="container workspace-grid">
+        <!-- LEFT FILTER SIDEBAR (Desktop sticky / Mobile drawer) -->
+        <aside class="filters-sidebar" id="filters-sidebar" aria-label="Job filters">
+          <div class="sidebar-header">
+            <div class="sidebar-title-wrap">
+              <h2>Filters</h2>
+              <span class="active-filter-count" id="sidebar-filter-count" hidden>0</span>
+            </div>
+            <div class="sidebar-header-actions">
+              <button type="button" class="reset-link-btn" id="sidebar-reset-btn">Clear all</button>
+              <button type="button" class="sidebar-close-btn" id="mobile-filter-close" aria-label="Close filters">×</button>
+            </div>
+          </div>
+
+          <div class="filter-groups">
+            <!-- Experience Filter -->
+            <fieldset class="filter-group">
+              <legend>Experience Level</legend>
+              <div class="filter-options-list">
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="experience" value="0-2 yrs" />
+                  <span>0–2 years (Entry / Junior)</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="experience" value="2-5 yrs" />
+                  <span>2–5 years (Mid-Level)</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="experience" value="5-8 yrs" />
+                  <span>5–8 years (Senior)</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="experience" value="8+ yrs" />
+                  <span>8+ years (Staff / Lead)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Minimum Salary Filter (INR) -->
+            <fieldset class="filter-group">
+              <legend>Minimum Annual Salary (INR)</legend>
+              <div class="filter-options-list">
+                <label class="filter-radio">
+                  <input type="radio" name="salary" value="0" checked />
+                  <span>Any Salary</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="salary" value="15" />
+                  <span>₹15L+ / yr</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="salary" value="25" />
+                  <span>₹25L+ / yr</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="salary" value="35" />
+                  <span>₹35L+ / yr</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="salary" value="45" />
+                  <span>₹45L+ / yr</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Job Type (Employment Type) -->
+            <fieldset class="filter-group">
+              <legend>Job Type</legend>
+              <div class="filter-options-list">
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="jobType" value="Full-time" />
+                  <span>Full-time</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="jobType" value="Contract" />
+                  <span>Contract</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="jobType" value="Internship" />
+                  <span>Internship</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Work Mode -->
+            <fieldset class="filter-group">
+              <legend>Work Mode</legend>
+              <div class="filter-options-list">
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="workMode" value="Hybrid" />
+                  <span>Hybrid</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="workMode" value="Remote" />
+                  <span>Remote</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="workMode" value="On-site" />
+                  <span>On-site</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Industry -->
+            <fieldset class="filter-group">
+              <legend>Industry</legend>
+              <div class="filter-options-list">
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="industry" value="FinTech" />
+                  <span>FinTech &amp; Payments</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="industry" value="Consumer Tech" />
+                  <span>Consumer Tech &amp; Commerce</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="industry" value="SaaS & Cloud" />
+                  <span>SaaS &amp; Developer Tools</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="industry" value="AI & Data" />
+                  <span>AI &amp; Data Infrastructure</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="checkbox" name="industry" value="EV & Mobility" />
+                  <span>EV &amp; Mobility</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Date Posted -->
+            <fieldset class="filter-group">
+              <legend>Date Posted</legend>
+              <div class="filter-options-list">
+                <label class="filter-radio">
+                  <input type="radio" name="datePosted" value="all" checked />
+                  <span>Any time</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="datePosted" value="1" />
+                  <span>Past 24 hours</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="datePosted" value="3" />
+                  <span>Past 3 days</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="datePosted" value="7" />
+                  <span>Past 7 days</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="datePosted" value="30" />
+                  <span>Past 30 days</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="sidebar-mobile-apply">
+            <button type="button" class="btn btn-primary btn-full" id="mobile-apply-filters-btn">
+              Show Results
+            </button>
+          </div>
+        </aside>
+
+        <!-- Mobile Backdrop for Filter Drawer -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+        <!-- RIGHT RESULTS COLUMN -->
+        <div class="results-column">
+          <!-- Results Count + Mobile Filter Trigger + Sort Dropdown -->
+          <div class="results-toolbar">
+            <div class="results-count-block">
+              <p class="results-count" id="results-count">Loading jobs...</p>
+              <p class="results-subtext" id="results-subtext">All listings include verified INR compensation bands</p>
+            </div>
+
+            <div class="results-controls">
+              <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="mobile-filter-open">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                <span>Filters</span>
+                <span class="mobile-filter-badge" id="mobile-filter-badge" hidden>0</span>
+              </button>
+
+              <div class="sort-control">
+                <label for="sort-select" class="sort-label">Sort by:</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="match">Best AI Match</option>
+                  <option value="recent">Most Recent</option>
+                  <option value="salary-desc">Salary: High to Low</option>
+                  <option value="salary-asc">Salary: Low to High</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Chips -->
+          <div class="active-chips-row" id="active-chips-row" hidden></div>
+
+          <!-- Job Listings List -->
+          <div class="results-list" id="results-list"></div>
+
+          <!-- Empty Search Results State -->
+          <div class="empty-results-card" id="empty-results-card" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="M8 11h6" />
+              </svg>
+            </div>
+            <h3>No matching jobs found</h3>
+            <p>
+              We couldn’t find any roles matching your current combination of keywords, salary floor,
+              and filters. Try broadening your search or clearing active filters.
+            </p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" id="empty-reset-filters-btn">
+                Reset All Filters
+              </button>
+              <button type="button" class="btn btn-outline" id="empty-clear-saved-btn" hidden>
+                View All Roles (Exit Saved)
+              </button>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="pagination-bar" id="pagination-bar" aria-label="Job results pagination" hidden>
+            <button type="button" class="page-btn" id="prev-page-btn">← Previous</button>
+            <div class="page-numbers" id="page-numbers"></div>
+            <button type="button" class="page-btn" id="next-page-btn">Next →</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo footer-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-footer-jobs)" />
+                <path
+                  d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M18.5 10.5H22.5V14.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <defs>
+                  <linearGradient id="smarthire-grad-footer-jobs" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <p class="footer-tagline">
+            Intelligent career discovery and verified hiring infrastructure built for India’s modern
+            technology and enterprise workforce.
+          </p>
+          <p class="footer-address">Indiranagar 100ft Road, Bengaluru 560038, India</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Candidates</h4>
+          <ul>
+            <li><a href="jobs.html">Find Jobs</a></li>
+            <li><a href="index.html#ai-matching">AI Match Engine</a></li>
+            <li><a href="index.html#categories">Explore Categories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Employers</h4>
+          <ul>
+            <li><a href="index.html#get-started">Post a Verified Role</a></li>
+            <li><a href="index.html#ai-matching">AI Talent Shortlisting</a></li>
+            <li><a href="index.html#trusted-companies">Enterprise Hiring</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Career Resources</h4>
+          <ul>
+            <li><a href="index.html#ai-matching">INR Compensation Guide</a></li>
+            <li><a href="index.html#how-it-works">Skill Signal Playbook</a></li>
+            <li><a href="index.html#testimonials">Hiring Benchmarks 2026</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About SmartHire</a></li>
+            <li><a href="#privacy" data-toast="Privacy Policy: Candidate data is encrypted & stealth-protected.">Privacy &amp; Stealth</a></li>
+            <li><a href="#contact" data-toast="Support: hello@smarthire.in">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SmartHire Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>All AI matching systems operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JOB DETAILS MODAL -->
+  <div class="modal-backdrop" id="job-modal" role="dialog" aria-modal="true" aria-labelledby="job-modal-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close job details">×</button>
+      <div id="job-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">SmartHire Account</span>
+        <h3 id="auth-modal-title">Welcome Back</h3>
+        <p id="auth-modal-subtitle">Sign in to view your personalized AI role matches.</p>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+      <form id="auth-form" class="modal-form">
+        <div class="form-group" id="auth-name-group" hidden>
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Work or Personal Email</label>
+          <input type="email" id="auth-email" placeholder="aarav@domain.in" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Sign In to SmartHire</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="jobs.js"></script>
+</body>
+</html>

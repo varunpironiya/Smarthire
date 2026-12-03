@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Application — SmartHire Candidate Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="apply.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- REUSABLE AUTHENTICATED SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Candidate navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-apply)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-apply" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Candidate Workspace</span>
+
+        <nav class="dash-nav">
+          <a href="seeker-dashboard.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </a>
+          <a href="seeker-jobs.html" class="dash-nav-item active">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Find Jobs</span>
+            </span>
+          </a>
+          <a href="recommended-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Recommended Jobs</span>
+            </span>
+          </a>
+          <a href="my-applications.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>My Applications</span>
+            </span>
+          </a>
+          <a href="my-resume.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>My Resume</span>
+            </span>
+          </a>
+          <a href="seeker-profile.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>My Profile</span>
+            </span>
+          </a>
+          <a href="notifications-settings.html#notifications" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>Notifications</span>
+            </span>
+          </a>
+          <a href="notifications-settings.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">AD</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Candidate</span>
+            <span class="dash-user-email" id="sidebar-user-email">candidate@domain.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-content-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb">Job Application</span>
+        </div>
+        <div class="dash-topbar-actions">
+          <a href="seeker-job-details.html" id="topbar-back-link" class="btn btn-outline btn-sm">← Back to Role</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container apply-shell-wrap">
+        <div class="apply-top-bar">
+          <a href="seeker-job-details.html" id="back-details-link" class="back-step-btn">← Back to Job Details</a>
+          <span class="flow-role-badge badge-seeker">Direct Employer Application</span>
+        </div>
+
+        <!-- 1. JOB SUMMARY AT TOP -->
+        <section class="apply-job-summary" id="apply-job-summary" aria-label="Job summary"></section>
+
+        <!-- 2. DUPLICATE APPLICATION GUARD CARD (Shown if already applied) -->
+        <section class="apply-state-card" id="already-applied-card" hidden>
+          <div class="success-icon-circle" aria-hidden="true">✓</div>
+          <span class="section-eyebrow">Duplicate Submission Prevented</span>
+          <h2>You Have Already Applied to This Role</h2>
+          <p id="already-applied-msg">
+            Your application is already on file with the hiring team. Duplicate submissions are disabled to keep your candidacy clean.
+          </p>
+          <div class="state-actions-row">
+            <a href="my-applications.html" class="btn btn-primary">View My Applications →</a>
+            <a href="seeker-jobs.html" class="btn btn-outline">Discover More Jobs</a>
+          </div>
+        </section>
+
+        <!-- 3. APPLICATION SUBMISSION FORM -->
+        <section class="apply-form-card" id="apply-form-card">
+          <form id="job-apply-form" novalidate>
+            <!-- Candidate Contact Details -->
+            <div class="apply-section-block">
+              <h2 class="apply-section-heading">1. Candidate Contact Information</h2>
+              <p class="apply-section-sub">Verify your contact details so the hiring team can reach out quickly.</p>
+
+              <div class="flow-form">
+                <div class="form-row-2">
+                  <div class="form-group" id="group-app-name">
+                    <label for="app-name">Full name</label>
+                    <input type="text" id="app-name" placeholder="e.g. Ananya Deshmukh" autocomplete="name" required />
+                    <p class="field-error" id="err-app-name" aria-live="polite"></p>
+                  </div>
+
+                  <div class="form-group" id="group-app-email">
+                    <label for="app-email">Email address</label>
+                    <input type="email" id="app-email" placeholder="ananya@domain.in" autocomplete="email" required />
+                    <p class="field-error" id="err-app-email" aria-live="polite"></p>
+                  </div>
+                </div>
+
+                <div class="form-group" id="group-app-phone">
+                  <label for="app-phone">Phone number</label>
+                  <div class="phone-input-wrap">
+                    <span class="phone-prefix" aria-label="India country code plus 91">🇮🇳 +91</span>
+                    <input
+                      type="tel"
+                      id="app-phone"
+                      inputmode="numeric"
+                      maxlength="12"
+                      placeholder="98765 43210"
+                      autocomplete="tel-national"
+                      required
+                    />
+                  </div>
+                  <p class="field-error" id="err-app-phone" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resume Selection or Upload -->
+            <div class="apply-section-block" id="group-app-resume">
+              <h2 class="apply-section-heading">2. Resume Selection or Upload</h2>
+              <p class="apply-section-sub">Attach your saved profile resume or upload a tailored PDF/DOCX file.</p>
+
+              <div class="resume-source-options">
+                <div class="resume-source-card">
+                  <input type="radio" id="src-existing" name="resumeSource" value="existing" />
+                  <label class="resume-source-label" for="src-existing">
+                    <strong>Use Saved Profile Resume</strong>
+                    <span id="saved-resume-option-sub">Checking profile...</span>
+                  </label>
+                </div>
+
+                <div class="resume-source-card">
+                  <input type="radio" id="src-upload" name="resumeSource" value="upload" checked />
+                  <label class="resume-source-label" for="src-upload">
+                    <strong>Upload a New Resume</strong>
+                    <span>PDF or DOCX up to 10 MB</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Existing Resume Box -->
+              <div class="saved-resume-box" id="existing-resume-box" hidden>
+                <div>
+                  <strong id="existing-resume-name" style="display:block;font-size:14px;color:var(--ink-primary);">resume.pdf</strong>
+                  <span id="existing-resume-size" style="font-size:12.5px;color:var(--ink-muted);">Ready to attach</span>
+                </div>
+                <span class="badge badge-verified">Attached ✓</span>
+              </div>
+
+              <!-- New Resume Upload Dropzone -->
+              <div id="upload-resume-box">
+                <div class="resume-dropzone" id="apply-dropzone" tabindex="0" role="button" aria-label="Upload PDF or DOCX resume">
+                  <div class="dropzone-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
+                  <p class="dropzone-title">Drag and drop your resume here</p>
+                  <p class="dropzone-sub">PDF or DOCX files only (max 10 MB)</p>
+                  <span class="btn btn-outline btn-sm">Choose File</span>
+                  <input
+                    type="file"
+                    id="apply-resume-input"
+                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    class="sr-only"
+                  />
+                </div>
+
+                <!-- File Preview & Upload Progress -->
+                <div class="file-preview-card" id="apply-resume-preview" hidden style="margin-top: 12px;">
+                  <div class="file-preview-top">
+                    <div class="file-preview-info">
+                      <span class="file-type-badge" id="apply-file-ext">PDF</span>
+                      <div>
+                        <div class="file-name-text" id="apply-file-name">resume.pdf</div>
+                        <div class="file-meta-text" id="apply-file-size">350 KB</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="apply-remove-file-btn">Remove</button>
+                  </div>
+                  <div class="upload-progress-wrap">
+                    <div class="upload-progress-bar">
+                      <div class="upload-progress-fill" id="apply-upload-fill"></div>
+                    </div>
+                    <div class="upload-progress-status">
+                      <span id="apply-upload-status">Uploading...</span>
+                      <span class="mono" id="apply-upload-pct">0%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="field-error" id="err-app-resume" aria-live="polite" style="margin-top: 8px;"></p>
+            </div>
+
+            <!-- Cover Letter -->
+            <div class="apply-section-block">
+              <h2 class="apply-section-heading">3. Cover Letter</h2>
+              <p class="apply-section-sub">Introduce yourself and explain why your background aligns with this role.</p>
+
+              <div class="form-group" id="group-app-cover">
+                <label for="app-cover-letter">Cover letter</label>
+                <textarea
+                  id="app-cover-letter"
+                  rows="5"
+                  maxlength="1500"
+                  class="flow-textarea"
+                  placeholder="Share relevant architecture, product outcomes, or domain projects that make you a strong fit..."
+                  required
+                ></textarea>
+                <div class="textarea-meta-row">
+                  <p class="field-error" id="err-app-cover" aria-live="polite"></p>
+                  <span class="char-counter" id="cover-char-counter">0 / 1,500</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Additional Questions -->
+            <div class="apply-section-block">
+              <h2 class="apply-section-heading">4. Additional Questions <span style="font-weight:500;color:var(--ink-muted);">(Optional)</span></h2>
+              <p class="apply-section-sub">Help recruiters coordinate compensation and timeline smoothly.</p>
+
+              <div class="flow-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="app-notice">Notice Period / Availability</label>
+                    <select id="app-notice" class="flow-select">
+                      <option value="Immediate">Immediate / Serving Notice</option>
+                      <option value="15 days">15 days</option>
+                      <option value="30 days" selected>30 days</option>
+                      <option value="60 days">60 days</option>
+                      <option value="90 days">90 days (Buyout possible)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="app-expected-ctc">Expected Annual CTC (INR)</label>
+                    <input type="text" id="app-expected-ctc" placeholder="e.g. ₹42L / yr" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="app-portfolio">LinkedIn, GitHub, or Portfolio URL</label>
+                  <input type="url" id="app-portfolio" placeholder="https://github.com/username" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Terms & Accuracy Confirmation -->
+            <div class="form-group terms-group" id="group-app-terms">
+              <label class="terms-label">
+                <input type="checkbox" id="app-terms" required />
+                <span>
+                  I confirm that all information, experience details, and attached documents are true
+                  and accurate, and I agree to SmartHire’s Candidate Application Terms.
+                </span>
+              </label>
+              <p class="field-error" id="err-app-terms" aria-live="polite"></p>
+            </div>
+
+            <div class="apply-submit-bar">
+              <a href="seeker-job-details.html" id="cancel-apply-link" class="btn btn-outline">Cancel</a>
+              <button type="submit" class="btn btn-primary btn-lg" id="submit-application-btn">
+                Submit Application
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4. SUCCESS SCREEN AFTER APPLICATION -->
+        <section class="apply-state-card" id="apply-success-card" hidden>
+          <div class="success-icon-circle" aria-hidden="true">✓</div>
+          <span class="section-eyebrow">Application Submitted</span>
+          <h2 id="success-headline">Your Application Has Been Sent!</h2>
+          <span class="ref-id-pill" id="success-ref-id">Ref: SH-2026-0001</span>
+          <p id="success-summary-text"></p>
+          <div class="state-actions-row">
+            <a href="seeker-dashboard.html#applications" class="btn btn-primary btn-lg">Track in My Applications →</a>
+            <a href="seeker-jobs.html" class="btn btn-outline btn-lg">Browse More Jobs</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- SUBMISSION CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirm-submit-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close confirmation modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">Confirm Submission</span>
+        <h3 id="confirm-modal-title">Ready to Submit Your Application?</h3>
+        <p>Review your attached details below before sending to the employer.</p>
+      </div>
+      <div class="confirm-summary-list" id="confirm-summary-list"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="final-confirm-submit-btn">Confirm &amp; Submit</button>
+        <button type="button" class="btn btn-outline" data-close-modal>Review Form</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="apply.js"></script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+/* ==========================================================================
+   SmartHire About & How It Works Page Styles (Extends styles.css)
+   ========================================================================== */
+
+.nav-link.active {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* 1. Brand Introduction & Mission Hero */
+.about-hero {
+  padding: 64px 0 76px;
+  background:
+    radial-gradient(ellipse 65% 60% at 15% 0%, rgba(79, 70, 229, 0.08), transparent 70%),
+    var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+  align-items: center;
+  gap: 44px;
+}
+
+.about-hero-title {
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.about-hero-lead {
+  margin-top: 20px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.6;
+}
+
+.about-hero-body {
+  margin-top: 14px;
+  font-size: 1rem;
+  color: var(--ink-secondary);
+  line-height: 1.68;
+}
+
+.about-hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mission-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.mission-card-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--brand-primary);
+  margin-bottom: 18px;
+}
+
+.mission-principles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mission-principles li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.principle-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mission-principles strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-primary);
+  margin-bottom: 3px;
+}
+
+.mission-principles p {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* 2. Problem Section */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.problem-card {
+  padding: 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.problem-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.problem-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.problem-card p {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+/* 3 & 4. Job Seeker & Recruiter Workflows */
+.workflows-section {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.workflows-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.workflow-column {
+  padding: 28px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+
+.workflow-column-header {
+  margin-bottom: 22px;
+}
+
+.role-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.role-pill-indigo {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.role-pill-teal {
+  background: var(--brand-accent-soft);
+  color: #0369a1;
+}
+
+.workflow-column-header h3 {
+  font-size: 1.25rem;
+}
+
+.workflow-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.workflow-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.wf-num {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wf-num-teal {
+  background: var(--brand-accent-soft);
+  color: #0369a1;
+}
+
+.workflow-step-card h4 {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.workflow-step-card p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* 5. AI-Based Resume Matching Explanation */
+.ai-explain-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: start;
+  padding: 44px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.ai-explain-text h2 {
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  margin-bottom: 14px;
+}
+
+.ai-explain-intro {
+  font-size: 1rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 26px;
+}
+
+.pipeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pipeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pipeline-step {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pipeline-item h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.pipeline-item p {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.explain-example-panel {
+  padding: 26px;
+  background: var(--bg-dark);
+  color: var(--ink-light);
+  border-radius: var(--radius-lg);
+}
+
+.explain-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.illustrative-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.advisory-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.explain-role {
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.explain-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-light-muted);
+}
+
+.factor-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.factor-row {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-dark);
+}
+
+.factor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.factor-head strong {
+  color: #ffffff;
+}
+
+.factor-status {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.status-match {
+  color: #34d399;
+}
+
+.status-neutral {
+  color: #7dd3fc;
+}
+
+.factor-detail {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--ink-light-muted);
+}
+
+.explain-disclaimer {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+/* 6. Key Benefits Grid */
+.benefits-section {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.about-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.about-benefit-card {
+  padding: 26px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.benefit-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.about-benefit-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.about-benefit-card p {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* 7. Illustrative Sample Statistics */
+.stats-panel {
+  padding: 44px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.illustrative-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.stats-header h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  margin-bottom: 8px;
+}
+
+.stats-header p {
+  color: var(--ink-muted);
+  max-width: 620px;
+}
+
+.stats-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-box {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.stat-label {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.stat-note {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.stats-footnote {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* 8. Dual CTA Section */
+.dual-cta-section {
+  padding-top: 12px;
+}
+
+.dual-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dual-cta-card {
+  padding: 36px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cta-seeker {
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+  border: 1px solid #c7d2fe;
+}
+
+.cta-recruiter {
+  background: var(--bg-dark);
+  color: var(--ink-light);
+}
+
+.cta-recruiter .section-eyebrow {
+  color: #7dd3fc;
+}
+
+.cta-recruiter h3 {
+  color: #ffffff;
+}
+
+.dual-cta-card h3 {
+  font-size: 1.45rem;
+}
+
+.dual-cta-card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.cta-seeker p {
+  color: var(--ink-secondary);
+}
+
+.cta-recruiter p {
+  color: var(--ink-light-muted);
+}
+
+.dual-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .about-hero-grid,
+  .workflows-split,
+  .ai-explain-card,
+  .dual-cta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .problem-grid,
+  .about-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero {
+    padding: 40px 0 52px;
+  }
+
+  .problem-grid,
+  .about-benefits-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-explain-card,
+  .stats-panel,
+  .dual-cta-card,
+  .workflow-column {
+    padding: 24px 20px;
+  }
+}

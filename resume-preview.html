@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Preview — SmartHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="recruiter-dashboard.css" />
+  <link rel="stylesheet" href="resume-preview.css" />
+</head>
+<body class="rp-body">
+  <a class="skip-link" href="#rp-main">Skip to resume preview</a>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="rp-topbar">
+    <div class="rp-topbar-left">
+      <a href="recruiter-dashboard.html" class="brand-logo" aria-label="SmartHire Recruiter Dashboard">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-rp)" />
+            <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="smarthire-grad-rp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0EA5E9" />
+                <stop offset="1" stop-color="#4F46E5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+
+      <span class="rp-file-pill" id="rp-filename">Resume.pdf</span>
+    </div>
+
+    <div class="rp-topbar-actions">
+      <a href="recruiter-candidate-profile.html" class="btn btn-outline btn-sm" id="rp-profile-link">
+        ← Candidate Profile
+      </a>
+      <button type="button" class="btn btn-primary btn-sm" id="rp-close-btn">
+        Close Preview ×
+      </button>
+    </div>
+  </header>
+
+  <!-- TWO-COLUMN WORKSPACE -->
+  <main id="rp-main" class="rp-workspace">
+    <!-- LEFT SECTION: EMBEDDED PDF VIEWER, PAGE NAV, ZOOM & DOWNLOAD -->
+    <section class="rp-viewer-col" aria-label="Embedded PDF resume viewer">
+      <div class="rp-viewer-toolbar">
+        <!-- Page Navigation -->
+        <div class="rp-toolbar-group" aria-label="Page navigation">
+          <button type="button" class="rp-tool-btn" id="rp-prev-page" disabled>← Prev</button>
+          <span class="rp-tool-readout" id="rp-page-readout">Page 1 of 2</span>
+          <button type="button" class="rp-tool-btn" id="rp-next-page">Next →</button>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="rp-toolbar-group" aria-label="Zoom controls">
+          <button type="button" class="rp-tool-btn" id="rp-zoom-out" aria-label="Zoom out">−</button>
+          <span class="rp-tool-readout" id="rp-zoom-readout">100%</span>
+          <button type="button" class="rp-tool-btn" id="rp-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="rp-tool-btn" id="rp-zoom-fit">Reset</button>
+        </div>
+
+        <!-- Download Button -->
+        <div class="rp-toolbar-group">
+          <button type="button" class="btn btn-primary btn-sm" id="rp-download-btn">
+            Download Resume
+          </button>
+        </div>
+      </div>
+
+      <div class="rp-pdf-stage" id="rp-pdf-stage">
+        <!-- Loading State -->
+        <div class="rp-state-card" id="rp-loading-box">
+          <div class="rp-state-icon" aria-hidden="true">
+            <div class="rp-spinner"></div>
+          </div>
+          <h2>Loading Resume Preview…</h2>
+          <p id="rp-loading-sub">Preparing document pages and extracted skill signals.</p>
+        </div>
+
+        <!-- Unsupported File Format State -->
+        <div class="rp-state-card" id="rp-unsupported-box" hidden>
+          <div class="rp-state-icon is-warn" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="12" y1="19" x2="12.01" y2="19"/></svg>
+          </div>
+          <h2>Embedded Preview Unavailable for This Format</h2>
+          <p id="rp-unsupported-text">
+            Inline PDF rendering only supports .pdf files. Download the file directly or review the AI-extracted summary in the right panel.
+          </p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="rp-unsupported-dl-btn">Download Original File</button>
+            <button type="button" class="btn btn-outline btn-sm" id="rp-force-structured-btn">View Extracted Text Sheet</button>
+          </div>
+        </div>
+
+        <!-- Error Loading Document State -->
+        <div class="rp-state-card" id="rp-error-box" hidden>
+          <div class="rp-state-icon is-err" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h2>Unable to Load PDF Document</h2>
+          <p>The embedded preview failed to load cleanly. You can retry loading or download a local copy.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="rp-retry-btn">Retry Preview</button>
+            <button type="button" class="btn btn-outline btn-sm" id="rp-error-dl-btn">Download Resume</button>
+          </div>
+        </div>
+
+        <!-- Embedded PDF Viewport -->
+        <div class="rp-pdf-frame-wrap" id="rp-pdf-frame-wrap" hidden>
+          <iframe
+            id="rp-pdf-iframe"
+            class="rp-pdf-iframe"
+            title="Embedded PDF resume preview"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SECTION: CANDIDATE DETAILS & EXTRACTED SIGNALS -->
+    <aside class="rp-inspector-col" aria-label="Candidate information and extracted resume signals">
+      <!-- Candidate Information -->
+      <section class="rp-panel">
+        <div class="rp-cand-top">
+          <div class="rp-avatar" id="rp-avatar">AD</div>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h2 class="rp-cand-name" id="rp-cand-name">Candidate Name</h2>
+              <span class="rec-status-pill st-shortlisted" id="rp-cand-status">Shortlisted</span>
+            </div>
+            <p class="rp-cand-sub" id="rp-cand-designation">Senior Frontend Architect</p>
+            <p class="rp-cand-meta" id="rp-cand-meta">Bengaluru • 7 yrs • Applied Role</p>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:var(--ink-muted);" id="rp-cand-email">email@domain.in</span>
+          <a href="recruiter-candidate-profile.html" id="rp-side-profile-link" class="card-link-action" style="font-size:12.5px;">Full Profile →</a>
+        </div>
+      </section>
+
+      <!-- AI Matching Score + Matched & Missing Skills -->
+      <section class="rp-panel rp-ai-panel" aria-labelledby="rp-ai-heading">
+        <div class="rp-ai-head">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:2px;">AI Compatibility • Estimate</span>
+            <h3 id="rp-ai-heading" style="margin-bottom:0;">Role Match Breakdown</h3>
+          </div>
+          <div class="rp-ai-badge">
+            <strong id="rp-ai-score">~94%</strong>
+            <span>Est. Match</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#047857;margin-bottom:5px;">Matched Skills</span>
+          <div class="rp-tags-row" id="rp-matched-skills"></div>
+        </div>
+
+        <div>
+          <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#b45309;margin-bottom:5px;">Missing / Unconfirmed Skills</span>
+          <div class="rp-tags-row" id="rp-missing-skills"></div>
+        </div>
+      </section>
+
+      <!-- Extracted Skills -->
+      <section class="rp-panel">
+        <h3>Extracted Skills</h3>
+        <div class="rp-tags-row" id="rp-extracted-skills"></div>
+      </section>
+
+      <!-- Work Experience -->
+      <section class="rp-panel">
+        <h3>Work Experience</h3>
+        <div id="rp-work-list"></div>
+      </section>
+
+      <!-- Education -->
+      <section class="rp-panel">
+        <h3>Education</h3>
+        <div id="rp-edu-list"></div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="rp-panel">
+        <h3>Certifications</h3>
+        <div id="rp-cert-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="resume-preview.js"></script>
+</body>
+</html>

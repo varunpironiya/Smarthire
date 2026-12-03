@@ -1,0 +1,393 @@
+/* ==========================================================================
+   SmartHire Recruiter Interview Management Styles
+   Extends styles.css, auth.css, dashboard.css, and recruiter-dashboard.css
+   ========================================================================== */
+
+.im-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.im-header-row h1 {
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.im-header-row p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.im-ist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Main Split Layout: Interviews List (Left) + Calendar & Notification Prefs (Right) */
+.im-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 360px;
+  align-items: start;
+  gap: 22px;
+}
+
+/* Status Tabs & Filter Row */
+.im-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.im-status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.im-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.im-tab-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.im-tab-btn.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.im-tab-count {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.im-tab-btn.active .im-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.im-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.im-filter-row input {
+  flex: 1 1 220px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-family: inherit;
+  font-size: 13.5px;
+  background: var(--bg-surface);
+}
+
+.im-filter-row select {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--bg-surface);
+}
+
+/* Interview Cards */
+.im-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.im-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.im-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.im-cand-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.im-cand-title a:hover {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+.im-job-sub {
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.im-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.im-type-badge {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.type-online { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.type-inperson { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+
+.st-upcoming { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+.st-completed { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.st-cancelled { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+.im-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+}
+
+.im-detail-box strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.im-detail-box span,
+.im-detail-box a {
+  display: block;
+  margin-top: 2px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.im-detail-box a {
+  color: var(--brand-primary);
+}
+
+.im-detail-box a:hover {
+  text-decoration: underline;
+}
+
+.im-feedback-preview {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  font-size: 13px;
+  color: #14532d;
+}
+
+.im-card-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.im-actions-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Right Column: Calendar & Notification Prefs */
+.im-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.im-side-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.im-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.im-cal-head h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.im-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.im-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.im-cal-day {
+  position: relative;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.im-cal-day:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.im-cal-day.is-today {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.im-cal-day.is-selected {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
+.im-cal-day.is-pad {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.im-cal-dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.im-cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.im-cal-day.is-selected .im-cal-dot {
+  background: #ffffff !important;
+}
+
+.im-notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.im-notif-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.im-notif-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1060px) {
+  .im-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .im-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

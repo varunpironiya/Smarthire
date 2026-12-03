@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — SmartHire | AI-Powered Job Portal</title>
+  <meta
+    name="description"
+    content="Sign in to your SmartHire account to access your Job Seeker or Recruiter workspace."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="auth-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- MINIMAL HEADER WITH LOGO & SIGN UP LINK -->
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-login)" />
+            <path
+              d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18.5 10.5H22.5V14.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="21.5" r="1.75" fill="#A5F3FC" />
+            <circle cx="16" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.7" />
+            <circle cx="22" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.4" />
+            <defs>
+              <linearGradient id="smarthire-grad-login" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+
+      <div class="auth-header-right">
+        <span class="auth-prompt-text">New to SmartHire?</span>
+        <a href="signup.html" class="auth-signin-link">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-main">
+    <div class="container auth-container">
+      <div class="flow-card flow-card-narrow" style="max-width: 470px;">
+        <div class="flow-header" style="text-align: center;">
+          <span class="section-eyebrow">Welcome Back</span>
+          <h1>Sign In to SmartHire</h1>
+          <p>Access your personalized career or hiring dashboard.</p>
+        </div>
+
+        <!-- Optional Google Login -->
+        <button type="button" class="btn-google" id="google-login-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="auth-divider"><span>or sign in with email</span></div>
+
+        <!-- Invalid Credentials Feedback Banner -->
+        <div class="auth-alert-error" id="login-error-banner" role="alert" hidden>
+          <svg class="auth-alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span id="login-error-text">Invalid email or password. Please check your credentials and try again.</span>
+        </div>
+
+        <!-- Unified Login Form -->
+        <form id="login-form" class="flow-form" novalidate>
+          <!-- Email Address -->
+          <div class="form-group" id="group-login-email">
+            <label for="login-email">Email address</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              placeholder="name@domain.in"
+              autocomplete="email"
+              required
+            />
+            <p class="field-error" id="err-login-email" aria-live="polite"></p>
+          </div>
+
+          <!-- Password + Show/Hide Toggle -->
+          <div class="form-group" id="group-login-password">
+            <label for="login-password">Password</label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password-btn"
+                id="toggle-login-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="err-login-password" aria-live="polite"></p>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="login-options-row">
+            <label class="remember-label">
+              <input type="checkbox" id="login-remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="forgot-password.html" class="forgot-link-btn" id="forgot-password-btn">
+              Forgot password?
+            </a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="signin-submit-btn">
+            Sign In
+          </button>
+        </form>
+
+        <p class="auth-footer-note" style="margin-top: 20px;">
+          Don’t have a SmartHire account? <a href="signup.html" class="inline-text-link">Sign Up</a>
+        </p>
+
+        <!-- Quick Demo Fill (Job Seeker & Recruiter only; Admin registration/credentials not exposed publicly) -->
+        <div class="demo-hint-box">
+          <span class="demo-hint-title">Quick Demo Sign-In (Sample Accounts)</span>
+          <span>Try a sample candidate or recruiter account, or sign in with an account you registered:</span>
+          <div class="demo-fill-row">
+            <button type="button" class="demo-pill-btn" data-demo-role="seeker">Fill Job Seeker</button>
+            <button type="button" class="demo-pill-btn" data-demo-role="recruiter">Fill Recruiter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="auth-minimal-footer">
+    <div class="container auth-footer-inner">
+      <span>© 2026 SmartHire Technologies Pvt. Ltd.</span>
+      <div class="auth-footer-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="about.html">About &amp; How It Works</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div class="modal-backdrop" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">Account Recovery</span>
+        <h3 id="forgot-modal-title">Reset Your Password</h3>
+        <p>Enter your registered email address and we’ll send password reset instructions.</p>
+      </div>
+      <form id="forgot-form" class="modal-form" novalidate>
+        <div class="form-group" id="group-forgot-email">
+          <label for="forgot-email">Registered Email Address</label>
+          <input type="email" id="forgot-email" placeholder="name@domain.in" required />
+          <p class="field-error" id="err-forgot-email" aria-live="polite"></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Reset Link</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — SmartHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="auth-body">
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#0F172A" />
+            <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+      <div class="auth-header-right">
+        <span class="flow-role-badge" style="background:#0f172a;color:#ffffff;">Admin Console</span>
+        <button type="button" class="btn btn-outline btn-sm" id="signout-btn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="container">
+      <div class="dash-hero-bar">
+        <div>
+          <span class="section-eyebrow">Trust, Safety &amp; Operations</span>
+          <h1 id="dash-greeting">SmartHire Admin Operations</h1>
+          <p id="dash-subtext">Internal governance for employer verification and reported job moderation.</p>
+        </div>
+        <a href="jobs.html" class="btn btn-outline">Inspect Public Job Board</a>
+      </div>
+
+      <div class="dash-stats-row">
+        <div class="dash-stat-card">
+          <span class="dash-stat-label">Pending Employer Verifications</span>
+          <span class="dash-stat-value">6</span>
+        </div>
+        <div class="dash-stat-card">
+          <span class="dash-stat-label">Flagged Job Reports</span>
+          <span class="dash-stat-value">2</span>
+        </div>
+        <div class="dash-stat-card">
+          <span class="dash-stat-label">Access Scope</span>
+          <span class="dash-stat-value" style="font-size: 1.25rem; margin-top: 10px;">Internal Admin</span>
+        </div>
+      </div>
+
+      <div class="dash-grid-2">
+        <section class="dash-panel">
+          <h2>Verification Queue (Sample)</h2>
+          <div class="dash-list">
+            <div class="dash-list-item">
+              <div>
+                <strong>Aether Cloud Systems Pvt. Ltd.</strong>
+                <p style="font-size: 13px; color: var(--ink-muted);">Domain check: aethercloud.in • Bengaluru</p>
+              </div>
+              <span class="badge badge-verified">Ready for Review</span>
+            </div>
+            <div class="dash-list-item">
+              <div>
+                <strong>FinBridge Payments</strong>
+                <p style="font-size: 13px; color: var(--ink-muted);">Domain check: finbridge.co.in • Mumbai</p>
+              </div>
+              <span class="badge badge-verified">Ready for Review</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-panel">
+          <h2>Admin Session</h2>
+          <div class="dash-list" id="admin-summary-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const raw = localStorage.getItem("smarthire_user_v1");
+      const user = raw ? JSON.parse(raw) : null;
+      if (!user || user.accountType !== "admin") {
+        window.location.href = "login.html";
+        return;
+      }
+
+      document.getElementById("dash-subtext").textContent = `Authenticated internal session: ${user.email}`;
+      document.getElementById("admin-summary-list").innerHTML = `
+        <div class="dash-list-item"><span>Operator</span><strong>${user.name || "Admin"}</strong></div>
+        <div class="dash-list-item"><span>Email</span><strong>${user.email}</strong></div>
+        <div class="dash-list-item"><span>Role</span><strong>Admin (Protected)</strong></div>
+      `;
+
+      document.getElementById("signout-btn").addEventListener("click", () => {
+        localStorage.removeItem("smarthire_user_v1");
+        window.location.href = "login.html";
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Job Posting — SmartHire Employer Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="recruiter-dashboard.css" />
+  <link rel="stylesheet" href="post-job.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- EMPLOYER WORKSPACE SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Recruiter navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-ej)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-ej" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0EA5E9" />
+                    <stop offset="1" stop-color="#4F46E5" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Employer Workspace</span>
+
+        <nav class="dash-nav">
+          <a href="recruiter-dashboard.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </a>
+
+          <a href="recruiter-jobs.html" class="dash-nav-item active" aria-current="page">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Manage Jobs</span>
+            </span>
+          </a>
+
+          <a href="post-job.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Post a Job</span>
+            </span>
+          </a>
+
+          <a href="recruiter-applicants.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Applicants</span>
+            </span>
+          </a>
+
+          <a href="recruiter-pipeline.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Hiring Pipeline</span>
+            </span>
+          </a>
+
+          <a href="recruiter-interviews.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Interviews</span>
+            </span>
+          </a>
+
+          <a href="recruiter-dashboard.html#analytics" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Analytics</span>
+            </span>
+          </a>
+
+          <a href="company-profile-setup.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+              <span>Company Profile</span>
+            </span>
+          </a>
+
+          <a href="recruiter-dashboard.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">RK</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Recruiter</span>
+            <span class="dash-user-email" id="sidebar-user-email">recruiter@company.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-content-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb">Edit Job Posting</span>
+        </div>
+
+        <div class="dash-topbar-actions">
+          <span class="rec-status-pill st-review" id="unsaved-pill" hidden>Unsaved Changes</span>
+          <a href="recruiter-jobs.html" class="btn btn-outline btn-sm" id="topbar-back-jobs">← Back to Jobs</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container">
+        <!-- Confirmation Banner After Save -->
+        <div
+          id="ej-success-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+          style="margin-bottom:18px;padding:14px 18px;border-radius:var(--radius-md);background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;"
+        >
+          <div>
+            <strong>Changes Saved Successfully!</strong>
+            <span id="ej-success-text" style="margin-left:6px;font-size:13.5px;">Your job requisition has been updated.</span>
+          </div>
+          <a href="recruiter-jobs.html" class="btn btn-outline btn-sm">View in Manage Jobs →</a>
+        </div>
+
+        <div class="pj-header-row">
+          <div>
+            <h1 id="ej-page-heading">Edit Job Posting</h1>
+            <p id="ej-page-subtext">Update job details, compensation, skills, deadline, or status. All changes reflect in Preview Changes.</p>
+          </div>
+          <div class="pj-top-actions">
+            <button type="button" class="btn btn-outline" id="header-cancel-btn">Cancel</button>
+            <button type="button" class="btn btn-outline" id="header-preview-btn">Preview Changes</button>
+            <button type="button" class="btn btn-primary" id="header-save-btn">Save Changes</button>
+          </div>
+        </div>
+
+        <!-- 5-Section Progress Bar & Step Switcher (Reused from Create Job) -->
+        <div class="pj-stepper-card" aria-label="Edit job sections">
+          <div class="stepper-track-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="pj-progressbar" style="margin-bottom: 12px;">
+            <div class="stepper-track-fill" id="pj-progress-fill" style="width: 20%;"></div>
+          </div>
+
+          <div class="pj-tabs-grid">
+            <button type="button" class="pj-section-tab active" data-pj-tab="1">
+              <span class="pj-tab-num">1</span>
+              <span>Basic &amp; Status</span>
+            </button>
+            <button type="button" class="pj-section-tab" data-pj-tab="2">
+              <span class="pj-tab-num">2</span>
+              <span>Location &amp; Pay</span>
+            </button>
+            <button type="button" class="pj-section-tab" data-pj-tab="3">
+              <span class="pj-tab-num">3</span>
+              <span>Description</span>
+            </button>
+            <button type="button" class="pj-section-tab" data-pj-tab="4">
+              <span class="pj-tab-num">4</span>
+              <span>Requirements</span>
+            </button>
+            <button type="button" class="pj-section-tab" data-pj-tab="5">
+              <span class="pj-tab-num">5</span>
+              <span>Application</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TWO-COLUMN LAYOUT: POPULATED FORM + LIVE PREVIEW -->
+        <div class="pj-workspace-grid">
+          <form id="edit-job-form" class="pj-form-panel" novalidate>
+            <!-- SECTION 1: BASIC INFORMATION & JOB STATUS -->
+            <section class="pj-section-panel" id="pj-sec-1" aria-labelledby="ej-sec1-title">
+              <div class="pj-section-header">
+                <span class="pj-section-eyebrow">Section 1 of 5 • Editable Job Details &amp; Status</span>
+                <h2 id="ej-sec1-title">Core Role Details &amp; Status</h2>
+                <p>Update role title, department, employment type, work mode, or requisition status.</p>
+              </div>
+
+              <div class="flow-form">
+                <div class="form-group" id="grp-cjp-title">
+                  <label for="cjp-title">Job title</label>
+                  <input type="text" id="cjp-title" required />
+                  <p class="field-error" id="err-cjp-title"></p>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group" id="grp-cjp-dept">
+                    <label for="cjp-dept">Department</label>
+                    <input type="text" id="cjp-dept" required />
+                    <p class="field-error" id="err-cjp-dept"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ej-status">Job status</label>
+                    <select id="ej-status" class="flow-select">
+                      <option value="Active">Active</option>
+                      <option value="Draft">Draft</option>
+                      <option value="Paused">Paused</option>
+                      <option value="Closed">Closed</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cjp-type">Employment type</label>
+                    <select id="cjp-type" class="flow-select">
+                      <option value="Full-time">Full-time</option>
+                      <option value="Contract">Contract</option>
+                      <option value="Part-time">Part-time</option>
+                      <option value="Internship">Internship</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cjp-mode">Work mode</label>
+                    <select id="cjp-mode" class="flow-select">
+                      <option value="Hybrid">Hybrid</option>
+                      <option value="Remote">Remote</option>
+                      <option value="On-site">On-site</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pj-section-footer">
+                <button type="button" class="btn btn-outline btn-sm" data-cancel-edit>Cancel</button>
+                <div class="pj-footer-right">
+                  <button type="button" class="btn btn-primary" data-next-sec="2">Next: Location &amp; Pay →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 2: SALARY AND LOCATION -->
+            <section class="pj-section-panel" id="pj-sec-2" aria-labelledby="ej-sec2-title" hidden>
+              <div class="pj-section-header">
+                <span class="pj-section-eyebrow">Section 2 of 5 • Salary &amp; Location</span>
+                <h2 id="ej-sec2-title">Update Location &amp; Compensation</h2>
+                <p>Edit city, state, currency, and salary minimum/maximum.</p>
+              </div>
+
+              <div class="flow-form">
+                <div class="form-row-2">
+                  <div class="form-group" id="grp-cjp-city">
+                    <label for="cjp-city">City</label>
+                    <input type="text" id="cjp-city" required />
+                    <p class="field-error" id="err-cjp-city"></p>
+                  </div>
+
+                  <div class="form-group" id="grp-cjp-state">
+                    <label for="cjp-state">State</label>
+                    <input type="text" id="cjp-state" required />
+                    <p class="field-error" id="err-cjp-state"></p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="cjp-currency">Currency</label>
+                  <select id="cjp-currency" class="flow-select">
+                    <option value="INR">INR (₹ LPA — Lakhs Per Annum)</option>
+                    <option value="USD">USD ($ Annual)</option>
+                    <option value="EUR">EUR (€ Annual)</option>
+                    <option value="GBP">GBP (£ Annual)</option>
+                  </select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group" id="grp-cjp-sal-min">
+                    <label for="cjp-sal-min" id="lbl-sal-min">Salary minimum (LPA)</label>
+                    <input type="number" id="cjp-sal-min" min="1" required />
+                    <p class="field-error" id="err-cjp-sal-min"></p>
+                  </div>
+
+                  <div class="form-group" id="grp-cjp-sal-max">
+                    <label for="cjp-sal-max" id="lbl-sal-max">Salary maximum (LPA)</label>
+                    <input type="number" id="cjp-sal-max" min="1" required />
+                    <p class="field-error" id="err-cjp-sal-max"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pj-section-footer">
+                <button type="button" class="btn btn-outline" data-prev-sec="1">← Back</button>
+                <div class="pj-footer-right">
+                  <button type="button" class="btn btn-outline btn-sm" data-cancel-edit>Cancel</button>
+                  <button type="button" class="btn btn-primary" data-next-sec="3">Next: Description →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 3: UPDATED JOB DESCRIPTION -->
+            <section class="pj-section-panel" id="pj-sec-3" aria-labelledby="ej-sec3-title" hidden>
+              <div class="pj-section-header">
+                <span class="pj-section-eyebrow">Section 3 of 5 • Updated Job Description</span>
+                <h2 id="ej-sec3-title">Edit Narrative, Responsibilities &amp; Qualifications</h2>
+                <p>Refine the role narrative and bulleted responsibilities/qualifications.</p>
+              </div>
+
+              <div class="flow-form">
+                <div class="form-group" id="grp-cjp-rte">
+                  <label>Job description (Rich Text Editor)</label>
+                  <div class="rte-shell">
+                    <div class="rte-toolbar" role="toolbar" aria-label="Text formatting controls">
+                      <button type="button" class="rte-btn" data-rte-cmd="bold" title="Bold"><strong>B</strong></button>
+                      <button type="button" class="rte-btn" data-rte-cmd="italic" title="Italic"><em>I</em></button>
+                      <button type="button" class="rte-btn" data-rte-cmd="underline" title="Underline"><u>U</u></button>
+                      <span class="rte-sep" aria-hidden="true"></span>
+                      <button type="button" class="rte-btn" data-rte-cmd="insertUnorderedList" title="Bullet list">• List</button>
+                      <button type="button" class="rte-btn" data-rte-cmd="insertOrderedList" title="Numbered list">1. List</button>
+                      <span class="rte-sep" aria-hidden="true"></span>
+                      <button type="button" class="rte-btn" data-rte-cmd="removeFormat" title="Clear formatting">Clear</button>
+                    </div>
+                    <div
+                      id="cjp-rich-editor"
+                      class="rte-editor"
+                      contenteditable="true"
+                      role="textbox"
+                      aria-multiline="true"
+                      aria-label="Job description rich text editor"
+                    ></div>
+                  </div>
+                  <p class="field-error" id="err-cjp-rte"></p>
+                </div>
+
+                <div class="form-group" id="grp-cjp-resp">
+                  <label for="cjp-resp">Responsibilities <span style="font-weight:400;color:var(--ink-muted);">(one bullet per line)</span></label>
+                  <textarea id="cjp-resp" rows="4" class="flow-textarea" required></textarea>
+                  <p class="field-error" id="err-cjp-resp"></p>
+                </div>
+
+                <div class="form-group" id="grp-cjp-qual">
+                  <label for="cjp-qual">Qualifications <span style="font-weight:400;color:var(--ink-muted);">(one bullet per line)</span></label>
+                  <textarea id="cjp-qual" rows="3" class="flow-textarea" required></textarea>
+                  <p class="field-error" id="err-cjp-qual"></p>
+                </div>
+              </div>
+
+              <div class="pj-section-footer">
+                <button type="button" class="btn btn-outline" data-prev-sec="2">← Back</button>
+                <div class="pj-footer-right">
+                  <button type="button" class="btn btn-outline btn-sm" data-cancel-edit>Cancel</button>
+                  <button type="button" class="btn btn-primary" data-next-sec="4">Next: Skills &amp; Req →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 4: SKILLS AND QUALIFICATIONS -->
+            <section class="pj-section-panel" id="pj-sec-4" aria-labelledby="ej-sec4-title" hidden>
+              <div class="pj-section-header">
+                <span class="pj-section-eyebrow">Section 4 of 5 • Skills &amp; Qualifications</span>
+                <h2 id="ej-sec4-title">Update Required Skills, Experience &amp; Education</h2>
+                <p>Keep skill tags and seniority criteria up to date for AI compatibility scoring.</p>
+              </div>
+
+              <div class="flow-form">
+                <div class="form-group" id="grp-cjp-req-skills">
+                  <label for="cjp-req-skill-input">Required skills</label>
+                  <div class="pj-skill-input-row">
+                    <input type="text" id="cjp-req-skill-input" placeholder="Type a skill and press Add" />
+                    <button type="button" class="btn btn-outline btn-sm" id="add-req-skill-btn">Add</button>
+                  </div>
+                  <div class="pj-chips-wrap" id="cjp-req-skills-chips"></div>
+                  <p class="field-error" id="err-cjp-req-skills"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="cjp-pref-skill-input">Preferred skills <span style="font-weight:400;color:var(--ink-muted);">(Optional)</span></label>
+                  <div class="pj-skill-input-row">
+                    <input type="text" id="cjp-pref-skill-input" placeholder="e.g. GraphQL, Playwright" />
+                    <button type="button" class="btn btn-outline btn-sm" id="add-pref-skill-btn">Add</button>
+                  </div>
+                  <div class="pj-chips-wrap" id="cjp-pref-skills-chips"></div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cjp-exp">Experience range</label>
+                    <select id="cjp-exp" class="flow-select">
+                      <option value="0-2 yrs">0–2 years (Entry / Junior)</option>
+                      <option value="2-5 yrs">2–5 years (Mid-level)</option>
+                      <option value="5-8 yrs">5–8 years (Senior)</option>
+                      <option value="8+ yrs">8+ years (Staff / Principal)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cjp-education">Education</label>
+                    <select id="cjp-education" class="flow-select">
+                      <option value="B.Tech / B.E. in CS or equivalent experience">B.Tech / B.E. or equivalent experience</option>
+                      <option value="Bachelor's degree in any discipline">Bachelor's degree in any discipline</option>
+                      <option value="Master's / M.Tech / MBA">Master's / M.Tech / MBA</option>
+                      <option value="Skills-first (No formal degree required)">Skills-first (No formal degree required)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pj-section-footer">
+                <button type="button" class="btn btn-outline" data-prev-sec="3">← Back</button>
+                <div class="pj-footer-right">
+                  <button type="button" class="btn btn-outline btn-sm" data-cancel-edit>Cancel</button>
+                  <button type="button" class="btn btn-primary" data-next-sec="5">Next: Application →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 5: APPLICATION DEADLINE & SETTINGS -->
+            <section class="pj-section-panel" id="pj-sec-5" aria-labelledby="ej-sec5-title" hidden>
+              <div class="pj-section-header">
+                <span class="pj-section-eyebrow">Section 5 of 5 • Application Deadline &amp; Settings</span>
+                <h2 id="ej-sec5-title">Update Deadline, Openings &amp; Screening</h2>
+                <p>Adjust application intake limits or screening questions, then Preview or Save Changes.</p>
+              </div>
+
+              <div class="flow-form">
+                <div class="form-row-2">
+                  <div class="form-group" id="grp-cjp-deadline">
+                    <label for="cjp-deadline">Application deadline</label>
+                    <input type="date" id="cjp-deadline" required />
+                    <p class="field-error" id="err-cjp-deadline"></p>
+                  </div>
+
+                  <div class="form-group" id="grp-cjp-openings">
+                    <label for="cjp-openings">Number of openings</label>
+                    <input type="number" id="cjp-openings" min="1" max="100" required />
+                    <p class="field-error" id="err-cjp-openings"></p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;">
+                    <label style="margin:0;">Screening questions</label>
+                    <button type="button" class="btn btn-outline btn-sm" id="add-screening-q-btn">+ Add Question</button>
+                  </div>
+                  <div class="pj-questions-list" id="cjp-questions-list"></div>
+                </div>
+              </div>
+
+              <div class="pj-section-footer">
+                <button type="button" class="btn btn-outline" data-prev-sec="4">← Back</button>
+                <div class="pj-footer-right">
+                  <button type="button" class="btn btn-outline" data-cancel-edit>Cancel</button>
+                  <button type="button" class="btn btn-outline" id="footer-preview-btn">Preview Changes</button>
+                  <button type="submit" class="btn btn-primary btn-lg" id="save-changes-submit-btn">Save Changes</button>
+                </div>
+              </div>
+            </section>
+          </form>
+
+          <!-- RIGHT COLUMN: LIVE JOB PREVIEW -->
+          <aside class="pj-preview-card" aria-label="Live job preview">
+            <div class="pj-preview-banner">
+              <span class="pj-preview-eyebrow">
+                <span class="pj-live-dot" aria-hidden="true"></span>
+                Live Updated Preview
+              </span>
+              <span class="rec-status-pill st-active" id="prev-status-pill">Active</span>
+            </div>
+
+            <div class="pj-prev-head">
+              <div class="pj-prev-logo" id="prev-company-logo">CO</div>
+              <div>
+                <h3 class="pj-prev-title" id="prev-title">Job Title</h3>
+                <p class="pj-prev-company" id="prev-company-dept">Company • Department</p>
+              </div>
+            </div>
+
+            <div class="pj-prev-specs">
+              <span class="pj-prev-pill is-salary" id="prev-salary">Salary</span>
+              <span class="pj-prev-pill" id="prev-location">Location • Work Mode</span>
+              <span class="pj-prev-pill" id="prev-type-exp">Full-time • 5–8 yrs</span>
+            </div>
+
+            <div class="pj-prev-section">
+              <h4>Job Description</h4>
+              <div class="pj-prev-prose" id="prev-desc"></div>
+            </div>
+
+            <div class="pj-prev-section" id="prev-resp-wrap" hidden>
+              <h4>Key Responsibilities</h4>
+              <ul class="pj-prev-bullets" id="prev-resp-list"></ul>
+            </div>
+
+            <div class="pj-prev-section" id="prev-qual-wrap" hidden>
+              <h4>Qualifications</h4>
+              <ul class="pj-prev-bullets" id="prev-qual-list"></ul>
+            </div>
+
+            <div class="pj-prev-section">
+              <h4>Required &amp; Preferred Skills</h4>
+              <div class="pj-chips-wrap" id="prev-skills-wrap"></div>
+              <p style="font-size:12px;color:var(--ink-muted);margin-top:8px;" id="prev-edu-text"></p>
+            </div>
+
+            <div class="pj-prev-section">
+              <h4>Application Settings</h4>
+              <p class="pj-prev-prose" id="prev-app-settings"></p>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- PREVIEW CHANGES DIFF MODAL -->
+  <div class="modal-backdrop" id="preview-changes-modal" role="dialog" aria-modal="true" aria-labelledby="preview-changes-title" hidden>
+    <div class="modal-card modal-card-lg" style="max-width: 640px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close preview">×</button>
+      <div class="modal-header" style="margin-bottom: 14px;">
+        <span class="section-eyebrow">Change Summary</span>
+        <h3 id="preview-changes-title">Preview Changes Before Saving</h3>
+        <p id="preview-changes-sub">Review modified fields compared against the published requisition.</p>
+      </div>
+      <div id="preview-changes-body" class="cs-review-stack"></div>
+      <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline" data-close-modal>Continue Editing</button>
+        <button type="button" class="btn btn-primary" id="modal-save-changes-btn">Save Changes Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNSAVED CHANGES GUARD MODAL -->
+  <div class="modal-backdrop" id="unsaved-modal" role="dialog" aria-modal="true" aria-labelledby="unsaved-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close dialog">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow" style="color: #b45309;">Unsaved Changes</span>
+        <h3 id="unsaved-modal-title">Discard Unsaved Edits?</h3>
+        <p>You have modified this job posting without saving. Leaving now will discard your unsaved changes.</p>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" data-close-modal>Keep Editing</button>
+        <button type="button" class="btn btn-outline" id="confirm-discard-btn" style="color:#dc2626;border-color:rgba(220,38,38,0.35);">
+          Discard &amp; Leave
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="edit-job.js"></script>
+</body>
+</html>

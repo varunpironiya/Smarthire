@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Seeker Dashboard — SmartHire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- REUSABLE AUTHENTICATED SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Candidate navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-dash)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-dash" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Candidate Workspace</span>
+
+        <nav class="dash-nav">
+          <button type="button" class="dash-nav-item active" data-tab="overview">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </button>
+
+          <a href="seeker-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Find Jobs</span>
+            </span>
+          </a>
+
+          <a href="recommended-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Recommended Jobs</span>
+            </span>
+            <span class="dash-nav-badge dash-nav-badge-muted">4</span>
+          </a>
+
+          <a href="my-applications.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>My Applications</span>
+            </span>
+            <span class="dash-nav-badge dash-nav-badge-muted" id="nav-apps-count">6</span>
+          </a>
+
+          <a href="my-resume.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>My Resume</span>
+            </span>
+          </a>
+
+          <a href="seeker-profile.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>My Profile</span>
+            </span>
+          </a>
+
+          <a href="notifications-settings.html#notifications" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>Notifications</span>
+            </span>
+            <span class="dash-nav-badge" id="nav-notif-count">3</span>
+          </a>
+
+          <a href="notifications-settings.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">AD</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Candidate</span>
+            <span class="dash-user-email" id="sidebar-user-email">candidate@domain.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="dash-content-wrap">
+      <!-- TOP BAR -->
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open sidebar navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb" id="topbar-crumb">Overview</span>
+        </div>
+
+        <div class="dash-topbar-actions">
+          <a href="seeker-jobs.html" class="btn btn-primary btn-sm">Browse Jobs →</a>
+          <button type="button" class="dash-notif-btn" id="topbar-notif-btn" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="dash-notif-dot" id="topbar-notif-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container">
+        <!-- TAB 1: OVERVIEW -->
+        <div class="dash-tab-panel" id="panel-overview">
+          <!-- Personalized Welcome Message + Quick Action -->
+          <section class="welcome-hero-card">
+            <div>
+              <span class="section-eyebrow">Job Seeker Dashboard</span>
+              <h1 id="welcome-heading">Welcome back!</h1>
+              <p id="welcome-subtext">Here is your career activity, profile progress, and curated role matches.</p>
+            </div>
+            <div class="welcome-quick-actions">
+              <a href="seeker-jobs.html" class="btn btn-primary">Browse Open Jobs →</a>
+              <a href="job-seeker-onboarding.html" class="btn btn-outline">Update Preferences</a>
+            </div>
+          </section>
+
+          <!-- Profile Completion Progress -->
+          <section class="completion-card" aria-label="Profile completion">
+            <div class="completion-top">
+              <div class="completion-title-row">
+                <h2>Profile Completion</h2>
+                <span class="completion-pct" id="completion-pct">80%</span>
+              </div>
+              <a href="job-seeker-onboarding.html" class="card-link-action">Complete Missing Steps →</a>
+            </div>
+            <div class="completion-bar-track">
+              <div class="completion-bar-fill" id="completion-bar-fill" style="width: 80%;"></div>
+            </div>
+            <div class="completion-checklist" id="completion-checklist"></div>
+          </section>
+
+          <!-- Summary Cards: Applied, Shortlisted, Interviews, Offers -->
+          <section class="kpi-grid-4" aria-label="Application pipeline summary">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Applied</span>
+                <span class="kpi-icon kpi-icon-indigo" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </span>
+              </div>
+              <span class="kpi-value" id="kpi-applied">6</span>
+              <span class="kpi-sub">Active applications submitted</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Shortlisted</span>
+                <span class="kpi-icon kpi-icon-emerald" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </div>
+              <span class="kpi-value">3</span>
+              <span class="kpi-sub">Reviewed by hiring leads</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Interviews</span>
+                <span class="kpi-icon kpi-icon-sky" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+              </div>
+              <span class="kpi-value">2</span>
+              <span class="kpi-sub">Next loop: Thu, 11:00 AM IST</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Offers</span>
+                <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </span>
+              </div>
+              <span class="kpi-value">1</span>
+              <span class="kpi-sub">Pending compensation review</span>
+            </article>
+          </section>
+
+          <!-- Main Two-Column Overview Content -->
+          <div class="overview-grid">
+            <!-- Left Column: Recommended Jobs + Recent Application Activity -->
+            <div class="overview-col">
+              <section class="dash-section-card">
+                <div class="dash-card-header">
+                  <h2>Recommended Jobs</h2>
+                  <button type="button" class="card-link-action" data-switch-tab="recommended">View all →</button>
+                </div>
+                <div class="rec-jobs-stack" id="overview-recommended-list"></div>
+              </section>
+
+              <section class="dash-section-card">
+                <div class="dash-card-header">
+                  <h2>Recent Application Activity</h2>
+                  <button type="button" class="card-link-action" data-switch-tab="applications">All applications →</button>
+                </div>
+                <div class="activity-stack" id="overview-activity-list"></div>
+              </section>
+            </div>
+
+            <!-- Right Column: Resume Matching Insights + Recently Viewed Jobs -->
+            <div class="overview-col">
+              <section class="dash-section-card">
+                <div class="dash-card-header">
+                  <h2>Resume Matching Insights</h2>
+                  <button type="button" class="card-link-action" data-switch-tab="resume">Manage →</button>
+                </div>
+                <div id="overview-resume-insights"></div>
+              </section>
+
+              <section class="dash-section-card">
+                <div class="dash-card-header">
+                  <h2>Recently Viewed Jobs</h2>
+                  <a href="jobs.html" class="card-link-action">Explore more →</a>
+                </div>
+                <div class="recent-viewed-list" id="overview-recent-viewed"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: RECOMMENDED JOBS -->
+        <div class="dash-tab-panel" id="panel-recommended" hidden>
+          <div class="dash-section-card">
+            <div class="dash-card-header">
+              <div>
+                <h2>Recommended Jobs For You</h2>
+                <p style="font-size: 13.5px; color: var(--ink-muted); margin-top: 4px;">Roles aligned with your skills, location, and INR salary expectations.</p>
+              </div>
+              <a href="jobs.html" class="btn btn-outline btn-sm">Open Full Job Search</a>
+            </div>
+            <div class="rec-jobs-stack" id="full-recommended-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MY APPLICATIONS -->
+        <div class="dash-tab-panel" id="panel-applications" hidden>
+          <div class="dash-section-card">
+            <div class="dash-card-header">
+              <div>
+                <h2>My Applications</h2>
+                <p style="font-size: 13.5px; color: var(--ink-muted); margin-top: 4px;">Track live status milestones across every company you’ve applied to.</p>
+              </div>
+              <a href="jobs.html" class="btn btn-primary btn-sm">Find More Roles</a>
+            </div>
+            <div class="activity-stack" id="full-applications-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: MY RESUME -->
+        <div class="dash-tab-panel" id="panel-resume" hidden>
+          <div class="dash-section-card">
+            <div class="dash-card-header">
+              <h2>My Resume &amp; Skill Signals</h2>
+              <a href="job-seeker-onboarding.html" class="btn btn-outline btn-sm">Re-run Onboarding Upload</a>
+            </div>
+            <div id="full-resume-panel"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: MY PROFILE -->
+        <div class="dash-tab-panel" id="panel-profile" hidden>
+          <div class="dash-section-card">
+            <div class="dash-card-header">
+              <h2>My Candidate Profile</h2>
+              <a href="job-seeker-onboarding.html" class="btn btn-primary btn-sm">Edit Profile &amp; Preferences</a>
+            </div>
+            <div class="activity-stack" id="full-profile-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 6: NOTIFICATIONS -->
+        <div class="dash-tab-panel" id="panel-notifications" hidden>
+          <div class="dash-section-card">
+            <div class="dash-card-header">
+              <h2>Notifications</h2>
+              <button type="button" class="card-link-action" id="mark-all-read-btn">Mark all as read</button>
+            </div>
+            <div class="activity-stack" id="notifications-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 7: SETTINGS -->
+        <div class="dash-tab-panel" id="panel-settings" hidden>
+          <div class="dash-section-card">
+            <div class="dash-card-header">
+              <h2>Account &amp; Privacy Settings</h2>
+            </div>
+            <div class="activity-stack">
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Stealth Mode (Hide from current employer)</strong>
+                  <p style="font-size: 13px; color: var(--ink-muted);">Keep your profile hidden from recruiters matching your current organization domain.</p>
+                </div>
+                <input type="checkbox" id="set-stealth" checked style="width: 18px; height: 18px; accent-color: var(--brand-primary);" />
+              </div>
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Instant Interview &amp; Shortlist Email Alerts</strong>
+                  <p style="font-size: 13px; color: var(--ink-muted);">Receive notifications when a hiring team updates your application status.</p>
+                </div>
+                <input type="checkbox" id="set-alerts" checked style="width: 18px; height: 18px; accent-color: var(--brand-primary);" />
+              </div>
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Weekly Curated INR Job Digest</strong>
+                  <p style="font-size: 13px; color: var(--ink-muted);">Get a Friday summary of newly posted roles matching your skills.</p>
+                </div>
+                <input type="checkbox" id="set-digest" style="width: 18px; height: 18px; accent-color: var(--brand-primary);" />
+              </div>
+            </div>
+            <div style="margin-top: 20px;">
+              <button type="button" class="btn btn-primary" id="save-settings-btn">Save Preferences</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="seeker-dashboard.js"></script>
+</body>
+</html>

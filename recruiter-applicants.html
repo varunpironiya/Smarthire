@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applicant Management — SmartHire Employer Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="recruiter-dashboard.css" />
+  <link rel="stylesheet" href="recruiter-jobs.css" />
+  <link rel="stylesheet" href="recruiter-applicants.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- EMPLOYER WORKSPACE SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Recruiter navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-am)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-am" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0EA5E9" />
+                    <stop offset="1" stop-color="#4F46E5" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Employer Workspace</span>
+
+        <nav class="dash-nav">
+          <a href="recruiter-dashboard.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </a>
+
+          <a href="recruiter-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Manage Jobs</span>
+            </span>
+          </a>
+
+          <a href="post-job.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Post a Job</span>
+            </span>
+          </a>
+
+          <a href="recruiter-applicants.html" class="dash-nav-item active" aria-current="page">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Applicants</span>
+            </span>
+            <span class="dash-nav-badge" id="nav-total-applicants">0</span>
+          </a>
+
+          <a href="recruiter-pipeline.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Hiring Pipeline</span>
+            </span>
+          </a>
+
+          <a href="recruiter-interviews.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Interviews</span>
+            </span>
+          </a>
+
+          <a href="recruiter-dashboard.html#analytics" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Analytics</span>
+            </span>
+          </a>
+
+          <a href="company-profile-setup.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+              <span>Company Profile</span>
+            </span>
+          </a>
+
+          <a href="recruiter-dashboard.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">RK</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Recruiter</span>
+            <span class="dash-user-email" id="sidebar-user-email">recruiter@company.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-content-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb">Applicant Management</span>
+        </div>
+
+        <div class="dash-topbar-actions">
+          <a href="recruiter-jobs.html" class="btn btn-outline btn-sm">Manage Jobs</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container">
+        <!-- Header + Job Selector -->
+        <div class="am-header-row">
+          <div>
+            <h1>Applicant Management</h1>
+            <p>Review candidates across requisitions, filter by AI skill signals, and take bulk actions.</p>
+          </div>
+          <div class="am-job-select-wrap">
+            <label for="am-job-selector">Filter by Job Requisition</label>
+            <select id="am-job-selector" class="am-select"></select>
+          </div>
+        </div>
+
+        <!-- Search & Multi-Filter Toolbar -->
+        <section class="am-filter-card" aria-label="Search and filter candidates">
+          <div class="am-search-box">
+            <label for="am-search-input" class="sr-only">Search by candidate name or email</label>
+            <input type="search" id="am-search-input" placeholder="Search name or email..." autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="am-stage-filter" class="sr-only">Application stage</label>
+            <select id="am-stage-filter" class="am-select" style="width:100%;">
+              <option value="all">All Stages</option>
+              <option value="New">New</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Interview">Interview</option>
+              <option value="Offered">Offered</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="am-exp-filter" class="sr-only">Experience</label>
+            <select id="am-exp-filter" class="am-select" style="width:100%;">
+              <option value="all">All Experience</option>
+              <option value="0-2">0–2 yrs</option>
+              <option value="2-5">2–5 yrs</option>
+              <option value="5-8">5–8 yrs</option>
+              <option value="8+">8+ yrs</option>
+            </select>
+          </div>
+
+          <div class="am-skill-box">
+            <label for="am-skill-filter" class="sr-only">Filter by skill</label>
+            <input type="text" id="am-skill-filter" list="am-skills-datalist" placeholder="Skill (e.g. React)" autocomplete="off" />
+            <datalist id="am-skills-datalist">
+              <option value="React"></option>
+              <option value="TypeScript"></option>
+              <option value="Design Systems"></option>
+              <option value="Node.js"></option>
+              <option value="Go"></option>
+              <option value="Kafka"></option>
+              <option value="Python"></option>
+              <option value="PyTorch"></option>
+              <option value="SQL"></option>
+              <option value="AWS"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label for="am-match-filter" class="sr-only">Minimum match score</label>
+            <select id="am-match-filter" class="am-select" style="width:100%;">
+              <option value="0">Any Est. Match</option>
+              <option value="90">90%+ Est. Match</option>
+              <option value="80">80%+ Est. Match</option>
+              <option value="70">70%+ Est. Match</option>
+              <option value="60">60%+ Est. Match</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="am-clear-filters-btn" hidden>Reset</button>
+        </section>
+
+        <!-- Bulk Action Toolbar -->
+        <div class="am-bulk-bar" id="am-bulk-bar" hidden>
+          <div class="am-bulk-left">
+            <span id="am-selected-count">0 candidates selected</span>
+          </div>
+          <div class="am-bulk-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="am-bulk-shortlist-btn">
+              Bulk Shortlist
+            </button>
+            <button type="button" class="am-btn-reject" id="am-bulk-reject-btn">
+              Bulk Reject
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="am-clear-selection-btn">
+              Clear Selection
+            </button>
+          </div>
+        </div>
+
+        <!-- Candidate Table Card -->
+        <section class="am-table-card" aria-label="Candidates list">
+          <div class="am-table-meta">
+            <h2 id="am-results-heading">0 applicants</h2>
+            <span class="mono" style="font-size:11.5px;color:var(--ink-muted);">AI match percentages are illustrative estimates</span>
+          </div>
+
+          <div class="am-table-scroll" id="am-table-scroll">
+            <table class="am-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">
+                    <input type="checkbox" id="am-select-all" class="am-check-input" aria-label="Select all applicants on this page" />
+                  </th>
+                  <th>Candidate</th>
+                  <th>Designation</th>
+                  <th>Experience</th>
+                  <th>Skills</th>
+                  <th>AI Match Score</th>
+                  <th>Applied Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="am-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="rjm-empty-state" id="am-empty-state" hidden>
+            <h3>No applicants match your criteria</h3>
+            <p>Broaden your stage, experience, skill, or match score filters to review more candidates.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="am-empty-reset-btn">Reset Filters</button>
+          </div>
+
+          <div class="rjm-pagination-bar" id="am-pagination-bar">
+            <span class="rjm-page-info" id="am-page-info">Showing 1–6 of 14 applicants</span>
+            <div class="rjm-page-buttons" id="am-page-buttons"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- VIEW CANDIDATE PROFILE MODAL -->
+  <div class="modal-backdrop" id="am-profile-modal" role="dialog" aria-modal="true" aria-labelledby="prof-modal-name" hidden>
+    <div class="modal-card modal-card-lg" style="max-width: 640px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close profile modal">×</button>
+      <div class="am-modal-profile-top">
+        <div class="am-photo" id="prof-modal-avatar" style="width:52px;height:52px;font-size:1.05rem;">AD</div>
+        <div>
+          <span class="section-eyebrow">Candidate Profile</span>
+          <h3 id="prof-modal-name">Candidate Name</h3>
+          <p id="prof-modal-sub" style="font-size:13px;color:var(--ink-muted);"></p>
+        </div>
+      </div>
+
+      <div class="am-modal-grid" id="prof-modal-grid"></div>
+
+      <div style="margin-top:14px;">
+        <strong style="display:block;font-size:11.5px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:6px;">Key Skills</strong>
+        <div class="am-skills-wrap" id="prof-modal-skills" style="max-width:none;"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong style="display:block;font-size:11.5px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:4px;">Profile Summary</strong>
+        <p id="prof-modal-bio" style="font-size:13.5px;line-height:1.55;color:var(--ink-secondary);"></p>
+      </div>
+
+      <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="prof-open-resume-btn">View Resume</button>
+        <button type="button" class="btn btn-primary btn-sm" id="prof-shortlist-btn">Shortlist Candidate</button>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW RESUME MODAL -->
+  <div class="modal-backdrop" id="am-resume-modal" role="dialog" aria-modal="true" aria-labelledby="res-modal-title" hidden>
+    <div class="modal-card modal-card-lg" style="max-width: 680px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close resume modal">×</button>
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <span class="section-eyebrow">Parsed Candidate Resume</span>
+        <h3 id="res-modal-title">Resume.pdf</h3>
+        <p id="res-modal-meta"></p>
+      </div>
+      <div class="am-resume-sheet" id="res-modal-body"></div>
+      <div style="margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" id="res-download-btn">Download Summary</button>
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK ACTION CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="am-bulk-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="bulk-confirm-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close confirmation">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow" id="bulk-confirm-eyebrow">Confirm Bulk Action</span>
+        <h3 id="bulk-confirm-title">Confirm Action</h3>
+        <p id="bulk-confirm-desc"></p>
+      </div>
+      <div id="bulk-confirm-list" style="margin-top:12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg-page);border:1px solid var(--border-subtle);font-size:13px;color:var(--ink-secondary);"></div>
+      <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" id="bulk-confirm-proceed-btn">Confirm</button>
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="recruiter-applicants.js"></script>
+</body>
+</html>

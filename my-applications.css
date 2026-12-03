@@ -1,0 +1,384 @@
+/* ==========================================================================
+   SmartHire My Applications Page Styles (Extends styles.css & dashboard.css)
+   ========================================================================== */
+
+.apps-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.apps-title-group h1 {
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+}
+
+.apps-title-group p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.apps-total-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.apps-total-num {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+/* Controls Bar: Tabs + Search */
+.apps-controls-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.apps-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apps-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.apps-tab-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.apps-tab-btn.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.tab-count-pill {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.apps-tab-btn.active .tab-count-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.apps-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.apps-search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+}
+
+.apps-search-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--ink-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.apps-search-input-wrap input {
+  width: 100%;
+  padding: 10px 38px 10px 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.apps-search-input-wrap input:focus {
+  outline: none;
+  background: var(--bg-surface);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.apps-search-clear {
+  position: absolute;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apps-showing-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Responsive Applications Table */
+.apps-table-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.apps-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.apps-table thead th {
+  padding: 14px 18px;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.apps-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition);
+}
+
+.apps-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.apps-table tbody tr:hover {
+  background: #fafbff;
+}
+
+.apps-table td {
+  padding: 16px 18px;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.app-role-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-company-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-role-title {
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: block;
+}
+
+.app-company-meta {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.app-date-cell {
+  white-space: nowrap;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+/* Status Badges */
+.app-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-applied { background: #eef2ff; color: #4338ca; }
+.pill-shortlisted { background: #d1fae5; color: #065f46; }
+.pill-interview { background: #e0f2fe; color: #0369a1; }
+.pill-offered { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.pill-rejected { background: #fef2f2; color: #991b1b; }
+
+/* Empty State */
+.apps-empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+
+.apps-empty-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apps-empty-state h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.apps-empty-state p {
+  max-width: 440px;
+  margin: 0 auto 22px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+/* Application Details Modal Timeline */
+.app-modal-meta {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  font-size: 13.5px;
+}
+
+.app-modal-meta span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.app-modal-meta strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Responsive Table -> Stacked Cards on Mobile
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .apps-table-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .apps-table,
+  .apps-table tbody,
+  .apps-table tr,
+  .apps-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .apps-table thead {
+    display: none;
+  }
+
+  .apps-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .apps-table tbody tr {
+    padding: 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .apps-table td {
+    padding: 6px 0;
+    border: none;
+  }
+
+  .apps-table td[data-label]::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 105px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .apps-table td:last-child {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .app-modal-meta {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Profile — SmartHire Employer Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="recruiter-dashboard.css" />
+  <link rel="stylesheet" href="recruiter-applicants.css" />
+  <link rel="stylesheet" href="recruiter-candidate-profile.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- EMPLOYER WORKSPACE SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Recruiter navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-rcp)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-rcp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0EA5E9" />
+                    <stop offset="1" stop-color="#4F46E5" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Employer Workspace</span>
+
+        <nav class="dash-nav">
+          <a href="recruiter-dashboard.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </a>
+
+          <a href="recruiter-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Manage Jobs</span>
+            </span>
+          </a>
+
+          <a href="post-job.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Post a Job</span>
+            </span>
+          </a>
+
+          <a href="recruiter-applicants.html" class="dash-nav-item active" aria-current="page">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Applicants</span>
+            </span>
+          </a>
+
+          <a href="recruiter-pipeline.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Hiring Pipeline</span>
+            </span>
+          </a>
+
+          <a href="recruiter-interviews.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Interviews</span>
+            </span>
+          </a>
+
+          <a href="recruiter-dashboard.html#analytics" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Analytics</span>
+            </span>
+          </a>
+
+          <a href="company-profile-setup.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+              <span>Company Profile</span>
+            </span>
+          </a>
+
+          <a href="recruiter-dashboard.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">RK</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Recruiter</span>
+            <span class="dash-user-email" id="sidebar-user-email">recruiter@company.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-content-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb">Candidate Evaluation Profile</span>
+        </div>
+
+        <div class="dash-topbar-actions">
+          <a href="recruiter-applicants.html" class="btn btn-outline btn-sm">← Back to Applicants</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container">
+        <!-- Candidate Hero Header & Actions -->
+        <section class="rcp-hero-card" aria-label="Candidate profile summary">
+          <div class="rcp-hero-top">
+            <div class="rcp-identity">
+              <div class="rcp-avatar-lg" id="rcp-avatar">AD</div>
+              <div>
+                <div class="rcp-name-row">
+                  <h1 id="rcp-name">Candidate Name</h1>
+                  <span class="rec-status-pill st-new" id="rcp-status-pill">New</span>
+                </div>
+                <p class="rcp-designation" id="rcp-designation">Designation</p>
+                <div class="rcp-meta-strip">
+                  <span id="rcp-experience">Experience: 7 yrs</span>
+                  <span>•</span>
+                  <span id="rcp-location">Location: Bengaluru</span>
+                  <span>•</span>
+                  <span id="rcp-applied-role">Applied Role</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rcp-actions-bar">
+              <button type="button" class="btn btn-primary btn-sm" id="rcp-shortlist-btn">Shortlist</button>
+              <button type="button" class="btn btn-primary btn-sm rcp-btn-interview" id="rcp-interview-btn">Move to Interview</button>
+              <button type="button" class="rcp-btn-reject" id="rcp-reject-btn">Reject</button>
+            </div>
+          </div>
+
+          <!-- Permission-Gated Contact Strip -->
+          <div class="rcp-contact-strip">
+            <div class="rcp-contact-items">
+              <span><strong>Email</strong> <span id="rcp-email">email@domain.in</span></span>
+              <span><strong>Phone</strong> <span class="mono" id="rcp-phone">+91 9876543210</span></span>
+            </div>
+            <span class="rcp-perm-badge" id="rcp-perm-badge">Authorized Hiring Access</span>
+          </div>
+        </section>
+
+        <!-- Two-Column Evaluation Body -->
+        <div class="rcp-grid">
+          <!-- LEFT COLUMN: STRUCTURED CREDENTIALS -->
+          <div class="rcp-col-main">
+            <section class="rcp-card">
+              <h2>Candidate Overview</h2>
+              <p id="rcp-bio" style="font-size:14px;line-height:1.6;color:var(--ink-secondary);"></p>
+            </section>
+
+            <section class="rcp-card">
+              <h2>Verified Skills</h2>
+              <div class="rcp-skills-cloud" id="rcp-skills-cloud"></div>
+            </section>
+
+            <section class="rcp-card">
+              <h2>Work Experience</h2>
+              <div class="rcp-entry-list" id="rcp-work-list"></div>
+            </section>
+
+            <section class="rcp-card">
+              <h2>Education</h2>
+              <div class="rcp-entry-list" id="rcp-edu-list"></div>
+            </section>
+
+            <section class="rcp-card">
+              <h2>Certifications</h2>
+              <div class="rcp-entry-list" id="rcp-cert-list"></div>
+            </section>
+
+            <section class="rcp-card">
+              <h2>Application History</h2>
+              <div class="rcp-entry-list" id="rcp-history-list"></div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: AI BREAKDOWN, RESUME, RECRUITER NOTES -->
+          <aside class="rcp-col-side">
+            <!-- AI Matching Score with Skill Breakdown -->
+            <section class="rcp-ai-card" aria-labelledby="rcp-ai-heading">
+              <div class="rcp-ai-top">
+                <div>
+                  <span class="section-eyebrow" style="margin-bottom:2px;">AI Match Signal • Estimate</span>
+                  <h2 id="rcp-ai-heading" style="margin-bottom:0;font-size:1.05rem;">Skill Alignment</h2>
+                </div>
+                <div class="rcp-ai-score-badge">
+                  <strong id="rcp-ai-score">~94%</strong>
+                  <span>Est. Match</span>
+                </div>
+              </div>
+
+              <div class="rcp-breakdown-group">
+                <span class="rcp-breakdown-label" style="color:#047857;">Matching Skills</span>
+                <div class="rcp-skills-cloud" id="rcp-matching-skills"></div>
+              </div>
+
+              <div class="rcp-breakdown-group">
+                <span class="rcp-breakdown-label" style="color:#b45309;">Missing / Unconfirmed Skills</span>
+                <div class="rcp-skills-cloud" id="rcp-missing-skills"></div>
+              </div>
+
+              <p style="margin-top:10px;font-size:11.5px;color:var(--ink-muted);line-height:1.45;">
+                Advisory note: Match estimate summarizes keyword overlap between candidate profile and listed job skills.
+              </p>
+            </section>
+
+            <!-- Resume Preview & Download -->
+            <section class="rcp-card">
+              <h2>Candidate Resume</h2>
+              <div class="rcp-resume-box">
+                <div>
+                  <strong style="display:block;font-size:13.5px;color:var(--ink-primary);" id="rcp-resume-filename">Resume.pdf</strong>
+                  <span style="font-size:12px;color:var(--ink-muted);" id="rcp-resume-meta">PDF • Verified Upload</span>
+                </div>
+              </div>
+              <div class="rcp-resume-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="rcp-preview-resume-btn">Preview Resume</button>
+                <button type="button" class="btn btn-primary btn-sm" id="rcp-download-resume-btn">Download</button>
+              </div>
+            </section>
+
+            <!-- Recruiter Notes -->
+            <section class="rcp-card">
+              <h2>Recruiter Notes</h2>
+              <p style="font-size:12px;color:var(--ink-muted);margin-top:-6px;margin-bottom:10px;">
+                Internal evaluation notes — visible only to your hiring team.
+              </p>
+              <form id="rcp-note-form" class="flow-form" novalidate>
+                <div class="form-group" id="grp-rcp-note">
+                  <label for="rcp-note-input" class="sr-only">Add recruiter evaluation note</label>
+                  <textarea
+                    id="rcp-note-input"
+                    rows="3"
+                    class="flow-textarea"
+                    placeholder="Record interview impressions, compensation notes, or notice period..."
+                    required
+                  ></textarea>
+                  <p class="field-error" id="err-rcp-note"></p>
+                </div>
+                <button type="submit" class="btn btn-outline btn-sm btn-full">Add Recruiter Note</button>
+              </form>
+              <div class="rcp-notes-feed" id="rcp-notes-feed"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- RESUME PREVIEW MODAL -->
+  <div class="modal-backdrop" id="rcp-resume-modal" role="dialog" aria-modal="true" aria-labelledby="rcp-res-modal-title" hidden>
+    <div class="modal-card modal-card-lg" style="max-width: 680px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close resume preview">×</button>
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <span class="section-eyebrow">Parsed Candidate Resume</span>
+        <h3 id="rcp-res-modal-title">Resume.pdf</h3>
+        <p id="rcp-res-modal-sub"></p>
+      </div>
+      <div class="am-resume-sheet" id="rcp-res-modal-body"></div>
+      <div style="margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" id="rcp-modal-download-btn">Download Resume</button>
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOVE TO INTERVIEW MODAL -->
+  <div class="modal-backdrop" id="rcp-interview-modal" role="dialog" aria-modal="true" aria-labelledby="rcp-int-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close dialog">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow" style="color: #6d28d9;">Interview Stage</span>
+        <h3 id="rcp-int-modal-title">Move Candidate to Interview</h3>
+        <p>Specify interview round details for your team tracker.</p>
+      </div>
+      <form id="rcp-interview-form" class="flow-form" style="margin-top:14px;">
+        <div class="form-group">
+          <label for="rcp-int-round">Interview round</label>
+          <input type="text" id="rcp-int-round" value="Round 1 • Technical & Architecture" required />
+        </div>
+        <div class="form-group">
+          <label for="rcp-int-slot">Proposed schedule (IST)</label>
+          <input type="text" id="rcp-int-slot" value="Thu, 11:00 AM IST (Google Meet)" required />
+        </div>
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button type="submit" class="btn btn-primary rcp-btn-interview">Confirm Interview Move</button>
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REJECT CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="rcp-reject-modal" role="dialog" aria-modal="true" aria-labelledby="rcp-rej-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close confirmation">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow" style="color: #dc2626;">Confirm Rejection</span>
+        <h3 id="rcp-rej-modal-title">Reject This Candidate?</h3>
+        <p id="rcp-rej-modal-desc">Moving this candidate to Rejected updates their application status in your pipeline.</p>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" id="rcp-confirm-reject-btn" style="background:#dc2626;border-color:#dc2626;">
+          Yes, Reject Candidate
+        </button>
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="recruiter-candidate-profile.js"></script>
+</body>
+</html>

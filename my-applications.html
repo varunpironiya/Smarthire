@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Applications — SmartHire Candidate Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="my-applications.css" />
+</head>
+<body class="dash-shell-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dash-app-shell">
+    <!-- REUSABLE AUTHENTICATED SIDEBAR -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Candidate navigation">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-myapps)" />
+                <path d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 10.5H22.5V14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="smarthire-grad-myapps" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <button type="button" class="dash-sidebar-close" id="dash-sidebar-close" aria-label="Close sidebar">×</button>
+        </div>
+
+        <span class="dash-workspace-label">Candidate Workspace</span>
+
+        <nav class="dash-nav">
+          <a href="seeker-dashboard.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </span>
+          </a>
+          <a href="seeker-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Find Jobs</span>
+            </span>
+          </a>
+          <a href="recommended-jobs.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Recommended Jobs</span>
+            </span>
+          </a>
+          <a href="my-applications.html" class="dash-nav-item active" aria-current="page">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>My Applications</span>
+            </span>
+            <span class="dash-nav-badge dash-nav-badge-muted" id="sidebar-apps-badge">0</span>
+          </a>
+          <a href="my-resume.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>My Resume</span>
+            </span>
+          </a>
+          <a href="seeker-profile.html" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>My Profile</span>
+            </span>
+          </a>
+          <a href="notifications-settings.html#notifications" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>Notifications</span>
+            </span>
+          </a>
+          <a href="notifications-settings.html#settings" class="dash-nav-item">
+            <span class="dash-nav-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="dash-sidebar-footer">
+        <div class="dash-user-mini">
+          <div class="dash-avatar-sm" id="sidebar-avatar">AD</div>
+          <div class="dash-user-meta">
+            <span class="dash-user-name" id="sidebar-user-name">Candidate</span>
+            <span class="dash-user-email" id="sidebar-user-email">candidate@domain.in</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="dash-backdrop" id="dash-backdrop" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-content-wrap">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-btn" id="dash-mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <span class="dash-section-crumb">My Applications</span>
+        </div>
+
+        <div class="dash-topbar-actions">
+          <a href="seeker-jobs.html" class="btn btn-primary btn-sm">Find More Jobs →</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-main-container">
+        <!-- Header & Total Application Count -->
+        <div class="apps-header-row">
+          <div class="apps-title-group">
+            <h1>My Applications</h1>
+            <p>Track status updates, interview rounds, and submitted materials across your job search.</p>
+          </div>
+          <div class="apps-total-pill" aria-live="polite">
+            <span>Total Applications</span>
+            <span class="apps-total-num" id="total-apps-count">0</span>
+          </div>
+        </div>
+
+        <!-- Tabs & Search Controls -->
+        <section class="apps-controls-card" aria-label="Filter and search applications">
+          <div class="apps-tabs-row" role="tablist" aria-label="Application status filter">
+            <button type="button" class="apps-tab-btn active" data-status-tab="All" role="tab" aria-selected="true">
+              <span>All</span>
+              <span class="tab-count-pill" id="count-All">0</span>
+            </button>
+            <button type="button" class="apps-tab-btn" data-status-tab="Applied" role="tab" aria-selected="false">
+              <span>Applied</span>
+              <span class="tab-count-pill" id="count-Applied">0</span>
+            </button>
+            <button type="button" class="apps-tab-btn" data-status-tab="Shortlisted" role="tab" aria-selected="false">
+              <span>Shortlisted</span>
+              <span class="tab-count-pill" id="count-Shortlisted">0</span>
+            </button>
+            <button type="button" class="apps-tab-btn" data-status-tab="Interview" role="tab" aria-selected="false">
+              <span>Interview</span>
+              <span class="tab-count-pill" id="count-Interview">0</span>
+            </button>
+            <button type="button" class="apps-tab-btn" data-status-tab="Offered" role="tab" aria-selected="false">
+              <span>Offered</span>
+              <span class="tab-count-pill" id="count-Offered">0</span>
+            </button>
+            <button type="button" class="apps-tab-btn" data-status-tab="Rejected" role="tab" aria-selected="false">
+              <span>Rejected</span>
+              <span class="tab-count-pill" id="count-Rejected">0</span>
+            </button>
+          </div>
+
+          <div class="apps-search-row">
+            <div class="apps-search-input-wrap">
+              <span class="apps-search-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <label for="apps-search-input" class="sr-only">Search by job title or company</label>
+              <input
+                type="search"
+                id="apps-search-input"
+                placeholder="Search by job title or company (e.g. Razorpay, Frontend)"
+                autocomplete="off"
+              />
+              <button type="button" class="apps-search-clear" id="apps-search-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+            <span class="apps-showing-text" id="apps-showing-text">Showing 0 applications</span>
+          </div>
+        </section>
+
+        <!-- Responsive Table / Card List -->
+        <section class="apps-table-card" id="apps-table-card" aria-label="Submitted applications list">
+          <table class="apps-table">
+            <thead>
+              <tr>
+                <th>Role &amp; Company</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="apps-tbody"></tbody>
+          </table>
+        </section>
+
+        <!-- Empty State (Zero Applications OR Filtered Empty) -->
+        <section class="apps-empty-state" id="apps-empty-state" hidden>
+          <div class="apps-empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h2 id="empty-state-title">No applications yet</h2>
+          <p id="empty-state-desc">
+            You haven’t submitted any job applications yet. Explore verified openings across India to get started.
+          </p>
+          <div class="state-actions-row">
+            <button type="button" class="btn btn-primary" id="empty-reset-btn" hidden>Reset Filters</button>
+            <a href="seeker-jobs.html" class="btn btn-primary" id="empty-browse-btn">Browse Open Jobs →</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- APPLICATION DETAILS MODAL -->
+  <div class="modal-backdrop" id="app-detail-modal" role="dialog" aria-modal="true" aria-labelledby="app-modal-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close application details">×</button>
+      <div id="app-detail-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="my-applications.js"></script>
+</body>
+</html>

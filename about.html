@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; How It Works — SmartHire | AI-Powered Job Portal</title>
+  <meta
+    name="description"
+    content="Learn about SmartHire's mission, how job seekers and recruiters use the platform, and how our explainable AI-assisted resume matching works."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="about.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- HEADER NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-about)" />
+            <path
+              d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18.5 10.5H22.5V14.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="21.5" r="1.75" fill="#A5F3FC" />
+            <circle cx="16" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.7" />
+            <circle cx="22" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.4" />
+            <defs>
+              <linearGradient id="smarthire-grad-about" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="jobs.html" class="nav-link">Find Jobs</a>
+        <a href="index.html#trusted-companies" class="nav-link">Companies</a>
+        <a href="about.html" class="nav-link active" aria-current="page">About &amp; How It Works</a>
+        <a href="index.html#how-it-works" class="nav-link">Career Resources</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="jobs.html" class="mobile-nav-link">Find Jobs</a>
+        <a href="index.html#trusted-companies" class="mobile-nav-link">Companies</a>
+        <a href="about.html" class="mobile-nav-link">About &amp; How It Works</a>
+        <a href="index.html#how-it-works" class="mobile-nav-link">Career Resources</a>
+        <div class="mobile-auth-actions">
+          <button type="button" class="btn btn-outline btn-full" data-open-auth="login">Login</button>
+          <a href="signup.html" class="btn btn-primary btn-full">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. BRAND INTRODUCTION AND MISSION -->
+    <section class="about-hero">
+      <div class="container about-hero-grid">
+        <div class="about-hero-content">
+          <span class="section-eyebrow">About SmartHire</span>
+          <h1 class="about-hero-title">Transparent, Skill-First Hiring Infrastructure for Modern Teams</h1>
+          <p class="about-hero-lead">
+            SmartHire was founded in Bengaluru with a straightforward mission: make career discovery
+            and technical hiring clearer, fairer, and more respectful of everyone’s time.
+          </p>
+          <p class="about-hero-body">
+            By pairing structured role requirements and upfront INR compensation bands with
+            explainable, AI-assisted skill matching, SmartHire helps professionals focus on roles
+            where their capabilities genuinely fit—while helping hiring teams evaluate applicants
+            with clarity instead of keyword noise.
+          </p>
+          <div class="about-hero-actions">
+            <a href="jobs.html" class="btn btn-primary btn-lg">Explore Open Jobs</a>
+            <a href="#ai-matching-explained" class="btn btn-outline btn-lg">How Matching Works</a>
+          </div>
+        </div>
+
+        <aside class="mission-card" aria-label="SmartHire Core Principles">
+          <span class="mission-card-label">Our Operating Principles</span>
+          <ul class="mission-principles">
+            <li>
+              <div class="principle-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <strong>Verified Employer Standards</strong>
+                <p>Listings include company identity checks, clear location expectations, and structured role scope.</p>
+              </div>
+            </li>
+            <li>
+              <div class="principle-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9"/></svg>
+              </div>
+              <div>
+                <strong>Upfront INR Transparency</strong>
+                <p>Compensation bands are presented clearly before candidates invest hours in an application loop.</p>
+              </div>
+            </li>
+            <li>
+              <div class="principle-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              </div>
+              <div>
+                <strong>Human-in-the-Loop AI</strong>
+                <p>Algorithms assist with organizing and surfacing skill overlap; people always make hiring decisions.</p>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM SMARTHIRE SOLVES -->
+    <section class="section problem-section" id="problem">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Why We Built SmartHire</span>
+          <h2 class="section-title">The Problem SmartHire Solves</h2>
+          <p class="section-desc">
+            Traditional job portals optimize for application volume rather than mutual fit, leaving
+            both candidates and recruiting teams buried in avoidable friction.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card">
+            <div class="problem-badge">For Job Seekers</div>
+            <h3>Opaque Roles &amp; Unanswered Applications</h3>
+            <p>
+              Candidates often spend evenings tailoring resumes for listings with vague job
+              descriptions, hidden INR salary bands, and zero visibility into whether a role is
+              still actively hiring.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-badge">For Recruiters</div>
+            <h3>Resume Volume &amp; Keyword Noise</h3>
+            <p>
+              Recruiters and engineering managers routinely receive hundreds of generic applications
+              per opening, making it difficult to spot strong domain fit beneath inconsistent resume
+              formatting.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-badge">Across the Market</div>
+            <h3>Brittle Keyword Screening</h3>
+            <p>
+              Legacy applicant tracking filters rely on rigid keyword matches—missing capable
+              builders who use closely related technologies or describe outcomes in practical terms.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 & 4. HOW JOB SEEKERS AND RECRUITERS USE THE PLATFORM -->
+    <section class="section workflows-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Two-Sided Workflow</span>
+          <h2 class="section-title">How SmartHire Works</h2>
+          <p class="section-desc">
+            Clear, structured workflows designed around the real day-to-day needs of candidates and
+            hiring teams.
+          </p>
+        </div>
+
+        <div class="workflows-split">
+          <!-- How Job Seekers Use SmartHire -->
+          <div class="workflow-column">
+            <div class="workflow-column-header">
+              <span class="role-pill role-pill-indigo">For Job Seekers</span>
+              <h3>From Profile Setup to Informed Applications</h3>
+            </div>
+            <ol class="workflow-steps">
+              <li class="workflow-step-card">
+                <span class="wf-num">01</span>
+                <div>
+                  <h4>Build a Structured Skill Profile</h4>
+                  <p>
+                    Upload your resume or enter your core technical/domain skills, experience
+                    level, preferred Indian cities or remote mode, and target INR compensation.
+                  </p>
+                </div>
+              </li>
+              <li class="workflow-step-card">
+                <span class="wf-num">02</span>
+                <div>
+                  <h4>Search &amp; Filter With Clarity</h4>
+                  <p>
+                    Explore open roles across verified companies with transparent filters for salary
+                    floor, work mode, employment type, industry, and posting recency.
+                  </p>
+                </div>
+              </li>
+              <li class="workflow-step-card">
+                <span class="wf-num">03</span>
+                <div>
+                  <h4>Review Explainable Role Alignment</h4>
+                  <p>
+                    See which required skills match your profile and identify potential gaps before
+                    you invest time in applying.
+                  </p>
+                </div>
+              </li>
+              <li class="workflow-step-card">
+                <span class="wf-num">04</span>
+                <div>
+                  <h4>Save Shortlists &amp; Apply Directly</h4>
+                  <p>
+                    Bookmark roles to compare later or submit a structured application straight to
+                    the employer’s hiring workspace.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- How Recruiters Use SmartHire -->
+          <div class="workflow-column">
+            <div class="workflow-column-header">
+              <span class="role-pill role-pill-teal">For Recruiters &amp; Hiring Managers</span>
+              <h3>From Structured Intake to Qualified Shortlists</h3>
+            </div>
+            <ol class="workflow-steps">
+              <li class="workflow-step-card">
+                <span class="wf-num wf-num-teal">01</span>
+                <div>
+                  <h4>Publish Standardized Role Specs</h4>
+                  <p>
+                    Define responsibilities, must-have vs. preferred skills, experience expectations,
+                    and upfront INR salary bands so candidates self-select accurately.
+                  </p>
+                </div>
+              </li>
+              <li class="workflow-step-card">
+                <span class="wf-num wf-num-teal">02</span>
+                <div>
+                  <h4>Receive Normalized Candidate Profiles</h4>
+                  <p>
+                    Inspect clean, consistent skill summaries and domain highlights alongside
+                    traditional resumes—reducing manual formatting triage.
+                  </p>
+                </div>
+              </li>
+              <li class="workflow-step-card">
+                <span class="wf-num wf-num-teal">03</span>
+                <div>
+                  <h4>Prioritize With Explainable Signals</h4>
+                  <p>
+                    Sort and review applicants using transparent skill-overlap indicators rather
+                    than opaque black-box scores.
+                  </p>
+                </div>
+              </li>
+              <li class="workflow-step-card">
+                <span class="wf-num wf-num-teal">04</span>
+                <div>
+                  <h4>Coordinate Direct Interview Loops</h4>
+                  <p>
+                    Share candidate shortlists with engineering or product leads and communicate
+                    timely updates to keep candidates informed.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AI-BASED RESUME MATCHING EXPLANATION -->
+    <section class="section ai-explain-section" id="ai-matching-explained">
+      <div class="container">
+        <div class="ai-explain-card">
+          <div class="ai-explain-text">
+            <span class="section-eyebrow">Responsible Architecture</span>
+            <h2>How Our AI-Assisted Resume Matching Works</h2>
+            <p class="ai-explain-intro">
+              SmartHire uses natural-language parsing and semantic similarity models to help
+              organize candidate-role fit. It is designed as an <strong>advisory decision-support
+              tool</strong>—not an automated gatekeeper.
+            </p>
+
+            <div class="pipeline-list">
+              <div class="pipeline-item">
+                <span class="pipeline-step">Step 1</span>
+                <div>
+                  <h3>Structured Skill &amp; Context Extraction</h3>
+                  <p>
+                    When a candidate uploads a resume, our parser identifies technical skills,
+                    tooling, project responsibilities, years of experience, and location context
+                    into a standardized schema.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pipeline-item">
+                <span class="pipeline-step">Step 2</span>
+                <div>
+                  <h3>Semantic Competency Alignment</h3>
+                  <p>
+                    Instead of checking only exact keyword matches, semantic embeddings compare
+                    experience descriptions against a job’s core competencies—recognizing related
+                    concepts (for example, container orchestration experience alongside Kubernetes).
+                  </p>
+                </div>
+              </div>
+
+              <div class="pipeline-item">
+                <span class="pipeline-step">Step 3</span>
+                <div>
+                  <h3>Transparent Breakdown &amp; Human Review</h3>
+                  <p>
+                    Rather than hiding behind a single unexplained number, SmartHire surfaces the
+                    specific matched skills, experience fit, and missing criteria. Hiring teams
+                    always make the final evaluation—candidates are never auto-rejected solely by
+                    an algorithm.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="explain-example-panel" aria-label="Illustrative match breakdown example">
+            <div class="explain-panel-top">
+              <span class="illustrative-tag">Illustrative Sample Breakdown</span>
+              <span class="advisory-tag">Advisory Only</span>
+            </div>
+            <h3 class="explain-role">Senior Backend Engineer — Sample View</h3>
+            <p class="explain-sub">Shows how SmartHire presents matching factors transparently</p>
+
+            <div class="factor-list">
+              <div class="factor-row">
+                <div class="factor-head">
+                  <strong>Core Skills Overlap</strong>
+                  <span class="factor-status status-match">4 of 5 core skills matched</span>
+                </div>
+                <p class="factor-detail">Matched: Go, PostgreSQL, Redis, Linux • Gap noted: Kafka</p>
+              </div>
+
+              <div class="factor-row">
+                <div class="factor-head">
+                  <strong>Experience Bracket</strong>
+                  <span class="factor-status status-match">Within 5–8 yrs range</span>
+                </div>
+                <p class="factor-detail">Candidate profile indicates 6 years of backend production work</p>
+              </div>
+
+              <div class="factor-row">
+                <div class="factor-head">
+                  <strong>Work Mode &amp; Location</strong>
+                  <span class="factor-status status-match">Aligned</span>
+                </div>
+                <p class="factor-detail">Bengaluru (Hybrid) matches candidate location preference</p>
+              </div>
+
+              <div class="factor-row">
+                <div class="factor-head">
+                  <strong>Compensation Expectation</strong>
+                  <span class="factor-status status-neutral">Within disclosed INR band</span>
+                </div>
+                <p class="factor-detail">Role offers ₹28L – ₹42L / yr upfront</p>
+              </div>
+            </div>
+
+            <p class="explain-disclaimer">
+              Note: Relevance scores reflect text and metadata overlap in the uploaded profile and
+              cannot measure soft skills, teamwork, or domain potential on their own.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KEY PLATFORM BENEFITS -->
+    <section class="section benefits-section" id="benefits">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Platform Value</span>
+          <h2 class="section-title">Key Benefits Across the Hiring Lifecycle</h2>
+          <p class="section-desc">
+            Practical guardrails and tools built for clarity, fairness, and speed without sacrificing
+            human judgment.
+          </p>
+        </div>
+
+        <div class="about-benefits-grid">
+          <article class="about-benefit-card">
+            <div class="benefit-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9"/></svg>
+            </div>
+            <h3>Upfront INR Salary Bands</h3>
+            <p>Every public role displays clear annual compensation ranges in INR so candidates and teams align early.</p>
+          </article>
+
+          <article class="about-benefit-card">
+            <div class="benefit-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Explainable Skill Signals</h3>
+            <p>Clear visibility into which skills match a job specification and which areas may require discussion.</p>
+          </article>
+
+          <article class="about-benefit-card">
+            <div class="benefit-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3>Verified Company Listings</h3>
+            <p>Employer verification and community reporting workflows help keep listings accurate and active.</p>
+          </article>
+
+          <article class="about-benefit-card">
+            <div class="benefit-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Candidate Privacy Controls</h3>
+            <p>Job seekers choose what they share and when to apply—preventing unsolicited third-party spam.</p>
+          </article>
+
+          <article class="about-benefit-card">
+            <div class="benefit-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </div>
+            <h3>Granular Search &amp; Shortlisting</h3>
+            <p>Filter seamlessly across experience level, work mode (Remote/Hybrid/On-site), industry, and recency.</p>
+          </article>
+
+          <article class="about-benefit-card">
+            <div class="benefit-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Built for Collaboration</h3>
+            <p>Recruiters and hiring managers evaluate the same structured candidate summary to shorten feedback cycles.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STATISTICS SECTION USING CLEARLY MARKED ILLUSTRATIVE SAMPLE DATA -->
+    <section class="section stats-section" id="sample-metrics">
+      <div class="container">
+        <div class="stats-panel">
+          <div class="stats-header">
+            <div>
+              <span class="illustrative-badge">Illustrative Sample Data • Demo Metrics</span>
+              <h2>Platform Scale Snapshot (Sample Figures)</h2>
+              <p>
+                The figures below are illustrative sample metrics provided to demonstrate the
+                SmartHire platform experience and layout.
+              </p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-value">14,200+</span>
+              <span class="stat-label">Illustrative Active Listings</span>
+              <span class="stat-note">Sample catalog across Indian tech hubs</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">1,800+</span>
+              <span class="stat-label">Sample Hiring Organizations</span>
+              <span class="stat-note">Illustrative startups &amp; enterprise teams</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">48 hrs</span>
+              <span class="stat-label">Target Response SLA</span>
+              <span class="stat-note">Sample employer response benchmark</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Disclosed INR Salary Bands</span>
+              <span class="stat-note">Platform listing policy for public roles</span>
+            </div>
+          </div>
+
+          <p class="stats-footnote">
+            <strong>Transparency Notice:</strong> Numerical values in this section (14,200+ listings,
+            1,800+ organizations, and 48-hour benchmark) are illustrative sample data for prototype
+            demonstration and do not represent audited live production figures.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DUAL CTA FOR JOB SEEKERS AND RECRUITERS -->
+    <section class="section dual-cta-section" id="get-started">
+      <div class="container">
+        <div class="dual-cta-grid">
+          <article class="dual-cta-card cta-seeker">
+            <span class="section-eyebrow">For Job Seekers</span>
+            <h3>Find Roles Matched to Your Real Skills</h3>
+            <p>
+              Browse verified openings across Bengaluru, Mumbai, Hyderabad, NCR, and Remote India
+              with upfront INR compensation ranges.
+            </p>
+            <div class="dual-cta-actions">
+              <a href="jobs.html" class="btn btn-primary">Browse Open Jobs</a>
+              <a href="job-seeker-signup.html" class="btn btn-outline">
+                Create Candidate Profile
+              </a>
+            </div>
+          </article>
+
+          <article class="dual-cta-card cta-recruiter">
+            <span class="section-eyebrow">For Recruiters &amp; Teams</span>
+            <h3>Hire Faster With Structured Skill Signals</h3>
+            <p>
+              Publish verified listings, reduce keyword screening noise, and collaborate with hiring
+              managers on explainable candidate shortlists.
+            </p>
+            <div class="dual-cta-actions">
+              <a href="recruiter-signup.html" class="btn btn-light-primary">
+                Register Recruiter Account
+              </a>
+              <button type="button" class="btn btn-dark-ghost" data-open-auth="login" data-auth-role="Recruiter">
+                Recruiter Login
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER NAVIGATION -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo footer-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-footer-about)" />
+                <path
+                  d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M18.5 10.5H22.5V14.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <defs>
+                  <linearGradient id="smarthire-grad-footer-about" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <p class="footer-tagline">
+            Intelligent career discovery and verified hiring infrastructure built for India’s modern
+            technology and enterprise workforce.
+          </p>
+          <p class="footer-address">Indiranagar 100ft Road, Bengaluru 560038, India</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="#linkedin" class="social-icon" aria-label="SmartHire on LinkedIn" data-toast="Opening SmartHire LinkedIn profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#x" class="social-icon" aria-label="SmartHire on X" data-toast="Opening SmartHire on X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="#github" class="social-icon" aria-label="SmartHire Engineering on GitHub" data-toast="Opening SmartHire Engineering GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Candidates</h4>
+          <ul>
+            <li><a href="jobs.html">Find Jobs</a></li>
+            <li><a href="about.html#ai-matching-explained">AI Matching Explained</a></li>
+            <li><a href="index.html#categories">Explore Categories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Employers</h4>
+          <ul>
+            <li><a href="about.html#how-it-works">Recruiter Workflow</a></li>
+            <li><a href="about.html#get-started">Request Employer Access</a></li>
+            <li><a href="index.html#trusted-companies">Partner Companies</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Career Resources</h4>
+          <ul>
+            <li><a href="index.html#ai-matching">INR Compensation Guide</a></li>
+            <li><a href="about.html#problem">Why Skill-First Hiring</a></li>
+            <li><a href="index.html#testimonials">Community Stories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About SmartHire</a></li>
+            <li><a href="#privacy" data-toast="Privacy Policy: Candidate data is encrypted & stealth-protected.">Privacy &amp; Ethics</a></li>
+            <li><a href="#contact" data-toast="Support: hello@smarthire.in">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SmartHire Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>All platform services operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">SmartHire Account</span>
+        <h3 id="auth-modal-title">Welcome Back</h3>
+        <p id="auth-modal-subtitle">Sign in to access your SmartHire workspace.</p>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+      <form id="auth-form" class="modal-form">
+        <div class="form-group" id="auth-name-group" hidden>
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Work or Personal Email</label>
+          <input type="email" id="auth-email" placeholder="aarav@domain.in" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Sign In to SmartHire</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECRUITER ACCESS MODAL -->
+  <div class="modal-backdrop" id="recruiter-modal" role="dialog" aria-modal="true" aria-labelledby="recruiter-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close recruiter modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">For Hiring Teams</span>
+        <h3 id="recruiter-modal-title">Request Recruiter Workspace Access</h3>
+        <p>Tell us about your team and an onboarding specialist will verify your company domain within 1 business day.</p>
+      </div>
+      <form id="recruiter-form" class="modal-form">
+        <div class="form-group">
+          <label for="rec-company">Company Name</label>
+          <input type="text" id="rec-company" placeholder="e.g. Acme FinTech India Pvt. Ltd." required />
+        </div>
+        <div class="form-group">
+          <label for="rec-email">Official Work Email</label>
+          <input type="email" id="rec-email" placeholder="talent@company.in" required />
+        </div>
+        <div class="form-group">
+          <label for="rec-hiring-volume">Expected Quarterly Roles</label>
+          <input type="text" id="rec-hiring-volume" placeholder="e.g. 5–15 Engineering & Product roles" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Submit Verification Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="about.js"></script>
+</body>
+</html>

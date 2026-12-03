@@ -1,0 +1,511 @@
+/* ==========================================================================
+   SmartHire Authenticated Job Discovery Screen Styles
+   Extends styles.css and dashboard.css
+   ========================================================================== */
+
+.discovery-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.discovery-header-row h1 {
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+}
+
+.discovery-header-row p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.discovery-saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.discovery-saved-pill:hover,
+.discovery-saved-pill.active {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.discovery-saved-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Search Bar */
+.discovery-search-bar {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* Workspace Split: Left Filter Sidebar + Results Area */
+.discovery-grid {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.discovery-filters {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.df-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.df-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-title-wrap h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.df-count-badge {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.df-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-clear-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.df-clear-btn:hover {
+  text-decoration: underline;
+}
+
+.df-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.df-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.df-group {
+  border: none;
+  padding: 0 0 14px;
+  margin: 0;
+  border-bottom: 1px solid var(--bg-subtle);
+}
+
+.df-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.df-group legend {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 10px;
+}
+
+.df-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.df-check,
+.df-radio {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.df-check input,
+.df-radio input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--brand-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.df-mobile-footer {
+  display: none;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.df-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(15, 23, 42, 0.52);
+}
+
+/* Results Toolbar */
+.discovery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.discovery-results-count {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.discovery-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.df-mobile-trigger {
+  display: none;
+}
+
+.discovery-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discovery-sort-wrap label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.discovery-sort-select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* Active Chips */
+.discovery-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.discovery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary-soft);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.discovery-chip button {
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--brand-primary);
+}
+
+/* Job Cards */
+.discovery-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.disc-job-card {
+  padding: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition);
+}
+
+.disc-job-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.disc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.disc-card-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.disc-badges-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.applied-indicator-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--success-soft);
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.disc-meta-row {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.disc-card-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.disc-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* No-Results State */
+.disc-empty-card {
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+
+.disc-empty-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disc-empty-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.disc-empty-card p {
+  max-width: 440px;
+  margin: 0 auto 20px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+/* Pagination */
+.disc-pagination {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.disc-page-numbers {
+  display: flex;
+  gap: 6px;
+}
+
+.disc-page-btn {
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.disc-page-btn:hover:not(:disabled) {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.disc-page-btn.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.disc-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile Filter Drawer)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .discovery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-mobile-trigger {
+    display: inline-flex;
+  }
+
+  .discovery-filters {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 150;
+    width: min(330px, 88vw);
+    border-radius: 0;
+    overflow-y: auto;
+    transform: translateX(105%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .discovery-filters.open {
+    transform: translateX(0);
+  }
+
+  .df-close-btn {
+    display: inline-flex;
+  }
+
+  .df-mobile-footer {
+    display: block;
+  }
+}
+
+@media (max-width: 680px) {
+  .discovery-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .discovery-search-bar .search-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .discovery-search-bar .btn-search {
+    width: 100%;
+  }
+
+  .disc-card-top {
+    flex-direction: column;
+  }
+
+  .disc-pagination {
+    justify-content: center;
+  }
+}

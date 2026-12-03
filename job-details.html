@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Details — SmartHire | AI-Powered Job Portal</title>
+  <meta
+    name="description"
+    content="View verified job responsibilities, qualifications, required skills, benefits, and INR salary bands on SmartHire."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="job-details.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- HEADER NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-details)" />
+            <path
+              d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18.5 10.5H22.5V14.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="21.5" r="1.75" fill="#A5F3FC" />
+            <circle cx="16" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.7" />
+            <circle cx="22" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.4" />
+            <defs>
+              <linearGradient id="smarthire-grad-details" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="jobs.html" class="nav-link">Find Jobs</a>
+        <a href="index.html#trusted-companies" class="nav-link">Companies</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#how-it-works" class="nav-link">Career Resources</a>
+      </nav>
+
+      <div class="header-actions" id="header-auth-actions">
+        <button type="button" class="btn btn-ghost" data-open-auth="login">Login</button>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="jobs.html" class="mobile-nav-link">Find Jobs</a>
+        <a href="index.html#trusted-companies" class="mobile-nav-link">Companies</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="index.html#how-it-works" class="mobile-nav-link">Career Resources</a>
+        <div class="mobile-auth-actions" id="mobile-auth-actions">
+          <button type="button" class="btn btn-outline btn-full" data-open-auth="login">Login</button>
+          <button type="button" class="btn btn-primary btn-full" data-open-auth="signup">Sign Up</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="details-main">
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-strip">
+      <div class="container breadcrumb-inner">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="jobs.html">Find Jobs</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-company">Company</span>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current" id="breadcrumb-title">Role Details</span>
+        </nav>
+        <a href="jobs.html" class="back-link">← Back to Job Search</a>
+      </div>
+    </div>
+
+    <!-- JOB HEADER SUMMARY CARD -->
+    <section class="job-hero-section">
+      <div class="container">
+        <div class="job-hero-card" id="job-hero-card">
+          <!-- Populated dynamically by job-details.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN TWO-COLUMN DETAILS BODY -->
+    <section class="job-body-section">
+      <div class="container details-layout">
+        <!-- LEFT PRIMARY CONTENT -->
+        <article class="details-article" id="details-article">
+          <!-- Populated dynamically by job-details.js -->
+        </article>
+
+        <!-- RIGHT STICKY SIDEBAR -->
+        <aside class="details-sidebar" id="details-sidebar" aria-label="Application and company summary">
+          <!-- Populated dynamically by job-details.js -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SIMILAR JOB RECOMMENDATIONS -->
+    <section class="similar-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Recommended For You</span>
+            <h2 class="section-title">Similar Job Recommendations</h2>
+            <p class="section-desc">
+              Verified roles sharing matching skills, seniority, and INR compensation tiers.
+            </p>
+          </div>
+          <a href="jobs.html" class="btn btn-outline btn-sm">Browse All Jobs →</a>
+        </div>
+
+        <div class="similar-grid" id="similar-jobs-grid">
+          <!-- Populated dynamically by job-details.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo footer-logo" aria-label="SmartHire Home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-footer-details)" />
+                <path
+                  d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M18.5 10.5H22.5V14.5"
+                  stroke="white"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <defs>
+                  <linearGradient id="smarthire-grad-footer-details" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+          </a>
+          <p class="footer-tagline">
+            Intelligent career discovery and verified hiring infrastructure built for India’s modern
+            technology and enterprise workforce.
+          </p>
+          <p class="footer-address">Indiranagar 100ft Road, Bengaluru 560038, India</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Candidates</h4>
+          <ul>
+            <li><a href="jobs.html">Find Jobs</a></li>
+            <li><a href="index.html#ai-matching">AI Match Engine</a></li>
+            <li><a href="index.html#categories">Explore Categories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Employers</h4>
+          <ul>
+            <li><a href="index.html#get-started">Post a Verified Role</a></li>
+            <li><a href="index.html#ai-matching">AI Talent Shortlisting</a></li>
+            <li><a href="index.html#trusted-companies">Enterprise Hiring</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Career Resources</h4>
+          <ul>
+            <li><a href="index.html#ai-matching">INR Compensation Guide</a></li>
+            <li><a href="index.html#how-it-works">Skill Signal Playbook</a></li>
+            <li><a href="index.html#testimonials">Hiring Benchmarks 2026</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About SmartHire</a></li>
+            <li><a href="#privacy" data-toast="Privacy Policy: Candidate data is encrypted & stealth-protected.">Privacy &amp; Stealth</a></li>
+            <li><a href="#contact" data-toast="Support: hello@smarthire.in">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SmartHire Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>All AI matching systems operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTHENTICATION MODAL (Triggered when Apply Now is clicked while logged out) -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow" id="auth-modal-eyebrow">SmartHire Account</span>
+        <h3 id="auth-modal-title">Sign In to Apply</h3>
+        <p id="auth-modal-subtitle">Create or access your free SmartHire profile to submit your application.</p>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+      <form id="auth-form" class="modal-form">
+        <div class="form-group" id="auth-name-group" hidden>
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Work or Personal Email</label>
+          <input type="email" id="auth-email" placeholder="aarav@domain.in" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Sign In &amp; Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLY CONFIRMATION MODAL (Shown once authenticated) -->
+  <div class="modal-backdrop" id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close application modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">1-Click Smart Application</span>
+        <h3 id="apply-modal-title">Confirm Your Application</h3>
+        <p id="apply-modal-subtitle"></p>
+      </div>
+      <form id="apply-form" class="modal-form">
+        <div class="form-group">
+          <label for="apply-candidate-email">Candidate Profile</label>
+          <input type="email" id="apply-candidate-email" readonly />
+        </div>
+        <div class="form-group">
+          <label for="apply-notice">Notice Period / Availability</label>
+          <select id="apply-notice" class="modal-select">
+            <option value="Immediate">Immediate / Serving Notice</option>
+            <option value="30 days" selected>30 days</option>
+            <option value="60 days">60 days</option>
+            <option value="90 days">90 days (Buyout eligible)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="apply-note">Quick Note to Hiring Team (Optional)</label>
+          <textarea
+            id="apply-note"
+            rows="3"
+            class="modal-textarea"
+            placeholder="Highlight relevant architecture, product impact, or portfolio links..."
+          ></textarea>
+        </div>
+        <div class="apply-modal-actions">
+          <button type="submit" class="btn btn-primary">Submit Application</button>
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REPORT JOB MODAL -->
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close report modal">×</button>
+      <div class="modal-header">
+        <span class="section-eyebrow">Trust &amp; Safety</span>
+        <h3 id="report-modal-title">Report This Job Listing</h3>
+        <p>Help keep SmartHire accurate and spam-free. Our moderation team reviews every report within 24 hours.</p>
+      </div>
+      <form id="report-form" class="modal-form">
+        <div class="form-group">
+          <label for="report-reason">Reason for reporting</label>
+          <select id="report-reason" class="modal-select" required>
+            <option value="Inaccurate INR salary range">Inaccurate INR salary range</option>
+            <option value="Role appears expired or closed">Role appears expired or closed</option>
+            <option value="Misleading job description or scam">Misleading job description or scam</option>
+            <option value="Duplicate listing">Duplicate listing</option>
+            <option value="Other policy concern">Other policy concern</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="report-details">Additional details (Optional)</label>
+          <textarea
+            id="report-details"
+            rows="3"
+            class="modal-textarea"
+            placeholder="Share any context that helps our verification team..."
+          ></textarea>
+        </div>
+        <div class="apply-modal-actions">
+          <button type="submit" class="btn btn-primary">Submit Report</button>
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="job-details.js"></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Started — SmartHire | Choose Your Account Type</title>
+  <meta
+    name="description"
+    content="Create your SmartHire account. Choose whether you are looking for a job or hiring candidates."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="auth-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- MINIMAL HEADER WITH LOGO & SIGN IN LINK -->
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a href="index.html" class="brand-logo" aria-label="SmartHire Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#smarthire-grad-auth)" />
+            <path
+              d="M9.5 16.5L14 12L17.5 15.5L22.5 10.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M18.5 10.5H22.5V14.5"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="21.5" r="1.75" fill="#A5F3FC" />
+            <circle cx="16" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.7" />
+            <circle cx="22" cy="21.5" r="1.75" fill="#A5F3FC" opacity="0.4" />
+            <defs>
+              <linearGradient id="smarthire-grad-auth" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Smart<span class="logo-accent">Hire</span></span>
+      </a>
+
+      <div class="auth-header-right">
+        <span class="auth-prompt-text">Already have an account?</span>
+        <a href="login.html" class="auth-signin-link">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-main">
+    <div class="container auth-container">
+      <!-- STEP 1: ACCOUNT TYPE SELECTION -->
+      <section class="role-selection-view" id="role-selection-view" aria-labelledby="role-select-heading">
+        <div class="auth-intro">
+          <span class="section-eyebrow">Create Your SmartHire Account</span>
+          <h1 id="role-select-heading">How do you plan to use SmartHire?</h1>
+          <p>
+            Select an account type below to enter your tailored onboarding flow.
+          </p>
+        </div>
+
+        <div class="role-cards-grid">
+          <!-- Option 1: Job Seeker -->
+          <article class="role-option-card" data-role-card="seeker">
+            <div class="role-illustration" aria-hidden="true">
+              <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
+                <rect width="76" height="76" rx="20" fill="#EEF2FF" />
+                <rect x="16" y="22" width="44" height="32" rx="7" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2" />
+                <circle cx="30" cy="36" r="6" fill="#4F46E5" />
+                <path d="M21 49c1.5-4.5 5-6.5 9-6.5s7.5 2 9 6.5" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="42" y1="33" x2="53" y2="33" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="42" y1="40" x2="50" y2="40" stroke="#A5B4FC" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="57" cy="21" r="8" fill="#10B981" />
+                <path d="M53.5 21.2L56 23.7L60.8 18.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="role-card-copy">
+              <h2>I'm looking for a job.</h2>
+              <p>
+                Discover verified roles across India with upfront INR salary bands, structured
+                skill matching, and direct hiring-team applications.
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full role-continue-btn" data-select-role="seeker">
+              Continue as Job Seeker →
+            </button>
+          </article>
+
+          <!-- Option 2: Recruiter / Hiring -->
+          <article class="role-option-card" data-role-card="recruiter">
+            <div class="role-illustration" aria-hidden="true">
+              <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
+                <rect width="76" height="76" rx="20" fill="#E0F2FE" />
+                <rect x="16" y="22" width="44" height="32" rx="7" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2" />
+                <rect x="22" y="29" width="14" height="14" rx="4" fill="#0284C7" />
+                <path d="M26 36h6M29 33v6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                <line x1="41" y1="32" x2="53" y2="32" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="41" y1="38" x2="50" y2="38" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="22" y1="48" x2="53" y2="48" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="57" cy="21" r="8" fill="#4F46E5" />
+                <path d="M54 21h6M57 18v6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="role-card-copy">
+              <h2>I'm hiring candidates.</h2>
+              <p>
+                Publish verified openings, review normalized candidate skill signals, and
+                collaborate with your hiring team on high-intent shortlists.
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full role-continue-btn" data-select-role="recruiter">
+              Continue as Recruiter →
+            </button>
+          </article>
+        </div>
+
+        <p class="auth-footer-note">
+          Already registered? <a href="login.html" class="inline-text-link">Sign In to your account</a>
+        </p>
+      </section>
+
+      <!-- STEP 2A: JOB SEEKER REGISTRATION FLOW -->
+      <section class="registration-view" id="seeker-flow-view" aria-labelledby="seeker-flow-title" hidden>
+        <div class="flow-card">
+          <div class="flow-top-bar">
+            <button type="button" class="back-step-btn" data-back-to-roles>← Change account type</button>
+            <span class="flow-role-badge badge-seeker">Job Seeker Registration</span>
+          </div>
+
+          <div class="flow-header">
+            <h1 id="seeker-flow-title">Create Your Candidate Profile</h1>
+            <p>Tell us about your background so we can surface relevant roles with transparent INR bands.</p>
+          </div>
+
+          <form id="seeker-register-form" class="flow-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="seeker-name">Full Name</label>
+                <input type="text" id="seeker-name" placeholder="e.g. Ananya Deshmukh" required />
+              </div>
+              <div class="form-group">
+                <label for="seeker-email">Email Address</label>
+                <input type="email" id="seeker-email" placeholder="ananya@domain.in" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="seeker-password">Password</label>
+                <input type="password" id="seeker-password" placeholder="Minimum 6 characters" minlength="6" required />
+              </div>
+              <div class="form-group">
+                <label for="seeker-experience">Experience Level</label>
+                <select id="seeker-experience" class="flow-select" required>
+                  <option value="0-2 yrs">0–2 years (Entry / Junior)</option>
+                  <option value="2-5 yrs" selected>2–5 years (Mid-Level)</option>
+                  <option value="5-8 yrs">5–8 years (Senior)</option>
+                  <option value="8+ yrs">8+ years (Staff / Lead)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="seeker-role">Target Role Title</label>
+                <input type="text" id="seeker-role" placeholder="e.g. Senior Frontend Engineer" required />
+              </div>
+              <div class="form-group">
+                <label for="seeker-location">Preferred City / Work Mode</label>
+                <input type="text" id="seeker-location" placeholder="e.g. Bengaluru, Remote India" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="seeker-skills">Primary Skills</label>
+              <input type="text" id="seeker-skills" placeholder="e.g. React, TypeScript, Design Systems, GraphQL" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Create Job Seeker Account</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- STEP 2B: RECRUITER REGISTRATION FLOW -->
+      <section class="registration-view" id="recruiter-flow-view" aria-labelledby="recruiter-flow-title" hidden>
+        <div class="flow-card">
+          <div class="flow-top-bar">
+            <button type="button" class="back-step-btn" data-back-to-roles>← Change account type</button>
+            <span class="flow-role-badge badge-recruiter">Employer &amp; Recruiter Registration</span>
+          </div>
+
+          <div class="flow-header">
+            <h1 id="recruiter-flow-title">Create Your Recruiter Workspace</h1>
+            <p>Set up your verified company account to publish roles and review structured candidate signals.</p>
+          </div>
+
+          <form id="recruiter-register-form" class="flow-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rec-name">Your Full Name</label>
+                <input type="text" id="rec-name" placeholder="e.g. Rohan Kulkarni" required />
+              </div>
+              <div class="form-group">
+                <label for="rec-work-email">Official Work Email</label>
+                <input type="email" id="rec-work-email" placeholder="rohan@company.in" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rec-password">Password</label>
+                <input type="password" id="rec-password" placeholder="Minimum 6 characters" minlength="6" required />
+              </div>
+              <div class="form-group">
+                <label for="rec-company-name">Company Name</label>
+                <input type="text" id="rec-company-name" placeholder="e.g. Zepto Technologies Pvt. Ltd." required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rec-title">Your Role in Hiring</label>
+                <select id="rec-title" class="flow-select" required>
+                  <option value="Talent Acquisition / Recruiter">Talent Acquisition / Recruiter</option>
+                  <option value="Engineering / Product Manager">Engineering / Product Manager</option>
+                  <option value="Founder / Executive Leadership">Founder / Executive Leadership</option>
+                  <option value="HR Operations">HR Operations</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="rec-company-size">Company Size</label>
+                <select id="rec-company-size" class="flow-select" required>
+                  <option value="1-50">1–50 employees</option>
+                  <option value="51-250" selected>51–250 employees</option>
+                  <option value="251-1000">251–1,000 employees</option>
+                  <option value="1000+">1,000+ employees</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rec-hq">Primary Hiring Location(s)</label>
+              <input type="text" id="rec-hq" placeholder="e.g. Bengaluru, Mumbai, Remote India" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Create Employer Workspace</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SIGN IN VIEW -->
+      <section class="registration-view" id="signin-view" aria-labelledby="signin-title" hidden>
+        <div class="flow-card flow-card-narrow">
+          <div class="flow-top-bar">
+            <button type="button" class="back-step-btn" data-back-to-roles>← Back to account types</button>
+            <span class="flow-role-badge badge-seeker">Sign In</span>
+          </div>
+
+          <div class="flow-header">
+            <h1 id="signin-title">Sign In to SmartHire</h1>
+            <p>Access your candidate profile or employer hiring workspace.</p>
+          </div>
+
+          <form id="signin-form" class="flow-form">
+            <div class="form-group">
+              <label for="signin-email">Email Address</label>
+              <input type="email" id="signin-email" placeholder="you@domain.in" required />
+            </div>
+            <div class="form-group">
+              <label for="signin-password">Password</label>
+              <input type="password" id="signin-password" placeholder="••••••••" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Sign In</button>
+          </form>
+
+          <p class="auth-footer-note" style="margin-top: 20px;">
+            New to SmartHire? <button type="button" class="inline-text-link" data-back-to-roles>Choose an account type</button>
+          </p>
+        </div>
+      </section>
+
+      <!-- COMPLETION CONFIRMATION VIEW -->
+      <section class="registration-view" id="success-view" aria-labelledby="success-title" hidden>
+        <div class="flow-card flow-card-narrow success-card">
+          <div class="success-icon-circle" aria-hidden="true">✓</div>
+          <span class="section-eyebrow" id="success-eyebrow">Account Ready</span>
+          <h1 id="success-title">Welcome to SmartHire</h1>
+          <p id="success-message"></p>
+          <div class="success-actions" id="success-actions"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-minimal-footer">
+    <div class="container auth-footer-inner">
+      <span>© 2026 SmartHire Technologies Pvt. Ltd.</span>
+      <div class="auth-footer-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="about.html">About &amp; How It Works</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="signup.js"></script>
+</body>
+</html>
